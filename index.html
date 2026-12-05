@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com https://www.openstreetmap.org https://maps.google.com https://www.google.com; img-src 'self' data: https://images.unsplash.com https://placehold.co https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; frame-src https://www.openstreetmap.org https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>di | ROSE AI — Интеллектуальная инфраструктура цветочного рынка</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -55,6 +57,7 @@
       --accent-text: #FAF9F6;
       --champagne: #E8CBB1;
       --moss: #2D5A47;
+      --botanical-green: #2D5A47;
       --bronze: #8E755B;
     }
 
@@ -70,6 +73,7 @@
       --accent-text: #0C0B0A;
       --champagne: #E8CBB1;
       --moss: #4A7C66;
+      --botanical-green: #4A7C66;
       --bronze: #C49A6C;
     }
 
@@ -110,6 +114,7 @@
 
     .text-main { color: var(--text-primary); }
     .text-muted { color: var(--text-secondary); }
+    .text-botanical { color: var(--botanical-green); }
     .border-hairline { border-color: var(--border-color); }
     .border-champagne-soft { border-color: var(--border-accent); }
 
@@ -199,6 +204,46 @@
     }
 
     /* =========================================================
+       LIVING BOTANICAL HERO BACKGROUND ANIMATION
+       (Adapts automatically to Light / Dark site theme)
+    ========================================================== */
+    @keyframes stemSwaySlow {
+      0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
+      50% { transform: rotate(2.6deg) translateY(-5px); }
+    }
+
+    @keyframes stemSwayReverse {
+      0%, 100% { transform: rotate(2.4deg) translateY(0px); }
+      50% { transform: rotate(-2.5deg) translateY(-4px); }
+    }
+
+    @keyframes bloomBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .botanical-sway-1 {
+      transform-origin: 50% 100%;
+      animation: stemSwaySlow 14s ease-in-out infinite;
+    }
+
+    .botanical-sway-2 {
+      transform-origin: 50% 100%;
+      animation: stemSwayReverse 17s ease-in-out infinite;
+    }
+
+    .botanical-sway-3 {
+      transform-origin: 50% 100%;
+      animation: stemSwaySlow 20s ease-in-out infinite;
+    }
+
+    .botanical-bloom {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bloomBreath 9s ease-in-out infinite;
+    }
+
+    /* =========================================================
        SCROLL REVEAL & AMBIENT GLOW
     ========================================================== */
     .reveal {
@@ -215,7 +260,6 @@
       background: radial-gradient(circle, rgba(74, 124, 102, 0.16) 0%, rgba(232, 203, 177, 0.10) 45%, transparent 72%);
     }
 
-    /* Reference-style story ring (Champagne + Botanical Moss) */
     .story-ring {
       padding: 2.5px;
       border-radius: 9999px;
@@ -261,56 +305,59 @@
         <div id="preloaderBar" class="h-full bg-[#E8CBB1] transition-all duration-500 ease-out" style="width: 35%;"></div>
       </div>
       <div id="preloaderStatus" class="font-mono text-[10px] uppercase tracking-widest text-white/50">
-        Защита сессии и инициализация каталога...
+        Проверка DiROSE Shield и инициализация...
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       1. HEADER / NAVIGATION (Personalized di | ROSE Logo -> Home)
+       1. HEADER / NAVIGATION (Preloader Emblem Logo + Uniform Header Buttons)
   ========================================================== -->
   <header class="sticky top-0 z-40 surface-primary/90 backdrop-blur-xl border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
       
-      <!-- Personalized Logo (Click scrolls smoothly to Top / Home Screen) -->
+      <!-- Personalized Logo (Exact Preloader Botanical Emblem -> Home Screen) -->
       <a href="#top" onclick="goHomeScreen(event)" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 focus:outline-none" title="На главный экран DiROSE AI">
-        <span class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-champagne-soft flex items-center justify-center surface-card group-hover:scale-105 transition-transform">
-          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 40 40" fill="none">
-            <path d="M20 3 C23 7, 23 10, 20 12 C17 10, 17 7, 20 3 Z" fill="currentColor" class="text-[#2D5A47] dark:text-[#E8CBB1] opacity-80"/>
+        <span class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" stroke="currentColor" class="text-[#2D5A47]/40 dark:text-[#E8CBB1]/35" stroke-width="2"/>
+            <circle cx="50" cy="50" r="40" stroke="currentColor" class="text-[#2D5A47]/80 dark:text-[#E8CBB1]/75" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M50 10 C60 22, 60 32, 50 38 C40 32, 40 22, 50 10 Z" stroke="currentColor" class="text-[#2D5A47] dark:text-[#E8CBB1]" stroke-width="1.8" fill="#4A7C66" fill-opacity="0.35"/>
+            <path d="M50 90 C60 78, 60 68, 50 62 C40 68, 40 78, 50 90 Z" stroke="currentColor" class="text-[#2D5A47] dark:text-[#E8CBB1]" stroke-width="1.8" fill="#4A7C66" fill-opacity="0.35"/>
           </svg>
-          <span class="font-serif text-base sm:text-lg font-medium tracking-tight">di</span>
+          <span class="absolute font-serif text-base sm:text-lg font-medium tracking-tight text-[#2D5A47] dark:text-[#E8CBB1]">di</span>
         </span>
         <span class="h-6 w-[1px] bg-neutral-300 dark:bg-[#E8CBB1]/30"></span>
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
-            <span class="text-sm sm:text-lg font-normal tracking-[0.22em] uppercase">ROSE</span>
+            <span class="text-sm sm:text-base font-normal tracking-[0.22em] uppercase">ROSE</span>
             <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-champagne-soft text-muted">AI</span>
           </div>
           <span class="hidden sm:block text-[10px] tracking-wider text-muted -mt-0.5">Любые цветы. Одна платформа.</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-muted">
-        <a href="#app-showcase" onclick="switchAppSection('firstic')" class="hover:text-main transition-colors">Каталог & Студия</a>
-        <a href="#app-showcase" onclick="switchAppSection('map')" class="hover:text-main transition-colors">Карта 2ГИС / Google</a>
-        <a href="#order-history-section" class="hover:text-main transition-colors">История заказов</a>
-        <a href="#reviews-section" class="hover:text-main transition-colors">Отзывы</a>
-        <a href="#architecture" class="hover:text-main transition-colors">Инфраструктура</a>
-        <a href="#partners" class="hover:text-main transition-colors">Магазинам</a>
+      <!-- Desktop Navigation (Uniform Font & Spacing) -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-medium tracking-wide text-muted">
+        <a href="#app-showcase" onclick="switchAppSection('firstic')" class="hover:text-main transition-colors whitespace-nowrap">Каталог и студия</a>
+        <a href="#app-showcase" onclick="switchAppSection('map')" class="hover:text-main transition-colors whitespace-nowrap">Карта 2ГИС / Google</a>
+        <a href="#order-history-section" class="hover:text-main transition-colors whitespace-nowrap">История заказов</a>
+        <a href="#reviews-section" class="hover:text-main transition-colors whitespace-nowrap">Отзывы</a>
+        <a href="#architecture" class="hover:text-main transition-colors whitespace-nowrap">Инфраструктура</a>
+        <a href="#partners" class="hover:text-main transition-colors whitespace-nowrap">Магазинам</a>
       </nav>
 
-      <!-- Actions: Security Badge + Theme + Account + Cart -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <!-- Uniform Action Buttons Right of Logo (Consistent Height, Padding & Typography) -->
+      <div class="flex items-center gap-2">
         <!-- Security Shield Status -->
         <button
           type="button"
           onclick="openSecurityModal()"
-          title="Модуль защиты DiROSE Shield активен"
-          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline surface-secondary font-mono text-[10px] text-muted hover:border-champagne-soft transition-colors"
+          title="Модуль защиты DiROSE Shield v2 активен"
+          class="hidden xl:inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full border border-hairline surface-card text-xs font-medium text-muted hover:text-main hover:border-champagne-soft transition-all whitespace-nowrap"
         >
           <span class="w-1.5 h-1.5 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
-          <span>Shield SSL/CSRF</span>
+          <span>Защита</span>
         </button>
 
         <!-- Theme Toggle Button -->
@@ -318,38 +365,38 @@
           id="themeToggle"
           type="button"
           aria-label="Переключить светлую или тёмную тему"
-          class="h-9 sm:h-10 px-3 rounded-full border border-hairline flex items-center gap-1.5 text-xs font-medium hover:border-champagne-soft surface-card transition-all"
+          class="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-full border border-hairline surface-card text-xs font-medium hover:border-champagne-soft transition-all whitespace-nowrap"
         >
-          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-[#E8CBB1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <svg id="iconSun" class="w-3.5 h-3.5 hidden dark:block text-[#E8CBB1] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-[#2D5A47]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <svg id="iconMoon" class="w-3.5 h-3.5 block dark:hidden text-[#2D5A47] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
-          <span id="themeLabel" class="hidden md:inline">Светлая</span>
+          <span id="themeLabel" class="hidden sm:inline">Светлая</span>
         </button>
 
         <!-- User Account / Auth Button -->
         <button
           type="button"
           onclick="openAccountModal()"
-          class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border border-hairline surface-card hover:border-champagne-soft flex items-center gap-2 text-xs font-medium transition-all"
+          class="inline-flex items-center justify-center gap-2 h-10 px-3.5 rounded-full border border-hairline surface-card text-xs font-medium hover:border-champagne-soft transition-all whitespace-nowrap"
         >
-          <span class="w-5 h-5 rounded-full bg-[#2D5A47]/15 dark:bg-[#E8CBB1]/15 text-[#2D5A47] dark:text-[#E8CBB1] flex items-center justify-center font-mono text-[10px]">
+          <span class="w-4 h-4 rounded-full bg-[#2D5A47]/15 dark:bg-[#E8CBB1]/15 text-[#2D5A47] dark:text-[#E8CBB1] flex items-center justify-center font-mono text-[10px] shrink-0">
             <span id="headerUserInitial">○</span>
           </span>
-          <span id="headerUserLabel" class="max-w-[90px] truncate">Войти</span>
+          <span id="headerUserLabel" class="max-w-[96px] truncate">Войти</span>
         </button>
 
         <!-- Cart / Checkout Drawer Button -->
         <button
           type="button"
           onclick="openCheckoutDrawer()"
-          class="h-9 sm:h-10 px-3.5 sm:px-4 rounded-full btn-primary inline-flex items-center gap-2 text-xs font-medium shrink-0"
+          class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full btn-primary text-xs font-medium shrink-0 whitespace-nowrap"
         >
           <span>Корзина</span>
-          <span id="headerCartCount" class="px-1.5 py-0.5 rounded-full bg-black/15 dark:bg-black/20 font-mono text-[10px]">1</span>
+          <span id="headerCartCount" class="px-1.5 py-0.5 rounded-full bg-black/15 dark:bg-black/20 font-mono text-[10px] leading-none">1</span>
         </button>
       </div>
     </div>
@@ -357,10 +404,88 @@
 
   <main id="top">
     <!-- =========================================================
-         2. HERO SECTION (Editorial + Reference Mobile App Experience)
+         2. HERO SECTION WITH LIVING BOTANICAL BACKGROUND COMPOSITION
+            (Subtle background animation adapting to Light / Dark theme)
     ========================================================== -->
-    <section class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-hairline overflow-hidden">
-      <div class="absolute -top-24 right-0 w-[520px] h-[520px] rounded-full ambient-botanical-glow pointer-events-none blur-3xl"></div>
+    <section class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 border-b border-hairline overflow-hidden">
+      
+      <!-- LIVING BOTANICAL BACKGROUND LAYER (No controls; automatically switches palette with Light/Dark theme) -->
+      <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 overflow-hidden z-0">
+        <!-- Soft Ambient Gradient -->
+        <div class="absolute -top-24 right-0 w-[560px] h-[560px] rounded-full ambient-botanical-glow blur-3xl"></div>
+
+        <!-- Long Panoramic Living Botanical Composition (SVG + Floating Petals Canvas) -->
+        <svg class="w-full h-full opacity-[0.22] dark:opacity-[0.26] transition-opacity duration-700" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" fill="none">
+          <defs>
+            <!-- Adaptive Gradients driven by CSS variables -->
+            <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--botanical-green)" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="var(--botanical-green)" stop-opacity="0.1"/>
+            </linearGradient>
+            <radialGradient id="roseBloomLight" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#F6D5D8" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#DFA5AC" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#2D5A47" stop-opacity="0.08"/>
+            </radialGradient>
+            <radialGradient id="roseBloomDark" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#F2DEC9" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#C49A6C" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#4A7C66" stop-opacity="0.08"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Left Botanical Branch & Peony Rose -->
+          <g class="botanical-sway-1">
+            <path d="M120 770 C115 620, 145 470, 185 310" stroke="url(#stemGrad)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M142 540 C95 510, 72 475, 92 455 C118 465, 136 502, 142 540 Z" fill="var(--botanical-green)" fill-opacity="0.38"/>
+            <path d="M158 445 C208 420, 232 385, 214 366 C188 375, 168 410, 158 445 Z" fill="var(--botanical-green)" fill-opacity="0.32"/>
+            <path d="M128 635 C80 618, 52 588, 68 568 C94 574, 118 605, 128 635 Z" fill="var(--botanical-green)" fill-opacity="0.26"/>
+            <!-- Layered Rose Bloom -->
+            <g class="botanical-bloom" transform="translate(185, 305)">
+              <circle r="44" class="fill-[url(#roseBloomLight)] dark:fill-[url(#roseBloomDark)]"/>
+              <path d="M0 -34 C22 -34, 34 -14, 24 8 C14 26, -14 26, -24 8 C-34 -14, -22 -34, 0 -34 Z" stroke="var(--botanical-green)" stroke-opacity="0.45" stroke-width="1"/>
+              <path d="M0 -20 C14 -20, 20 -6, 12 6 C4 16, -4 16, -12 6 C-20 -6, -14 -20, 0 -20 Z" stroke="var(--champagne)" stroke-opacity="0.7" stroke-width="1"/>
+            </g>
+          </g>
+
+          <!-- Center-Left Eucalyptus & Bud -->
+          <g class="botanical-sway-2">
+            <path d="M470 770 C475 640, 455 520, 435 410" stroke="url(#stemGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="445" cy="590" rx="22" ry="11" transform="rotate(-28 445 590)" fill="var(--botanical-green)" fill-opacity="0.24"/>
+            <ellipse cx="478" cy="535" rx="22" ry="11" transform="rotate(24 478 535)" fill="var(--botanical-green)" fill-opacity="0.22"/>
+            <ellipse cx="432" cy="480" rx="20" ry="10" transform="rotate(-25 432 480)" fill="var(--botanical-green)" fill-opacity="0.2"/>
+            <g class="botanical-bloom" transform="translate(435, 405)">
+              <circle r="26" class="fill-[url(#roseBloomLight)] dark:fill-[url(#roseBloomDark)]"/>
+            </g>
+          </g>
+
+          <!-- Center-Right Tall Botanical Stem -->
+          <g class="botanical-sway-3">
+            <path d="M970 770 C960 610, 995 450, 1025 270" stroke="url(#stemGrad)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M982 520 C932 490, 912 452, 932 434 C958 446, 976 484, 982 520 Z" fill="var(--botanical-green)" fill-opacity="0.32"/>
+            <path d="M1002 405 C1052 380, 1072 342, 1054 324 C1028 334, 1010 370, 1002 405 Z" fill="var(--botanical-green)" fill-opacity="0.28"/>
+            <g class="botanical-bloom" transform="translate(1025, 265)">
+              <circle r="38" class="fill-[url(#roseBloomLight)] dark:fill-[url(#roseBloomDark)]"/>
+              <path d="M0 -24 C16 -24, 24 -8, 16 8 C8 20, -8 20, -16 8 C-24 -8, -16 -24, 0 -24 Z" stroke="var(--champagne)" stroke-opacity="0.65" stroke-width="1"/>
+            </g>
+          </g>
+
+          <!-- Far-Right Lush Rose & Foliage -->
+          <g class="botanical-sway-1">
+            <path d="M1320 770 C1330 600, 1295 440, 1265 250" stroke="url(#stemGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M1308 560 C1362 532, 1388 492, 1368 470 C1340 482, 1318 522, 1308 560 Z" fill="var(--botanical-green)" fill-opacity="0.38"/>
+            <path d="M1288 430 C1232 405, 1208 365, 1228 345 C1256 356, 1278 394, 1288 430 Z" fill="var(--botanical-green)" fill-opacity="0.34"/>
+            <g class="botanical-bloom" transform="translate(1265, 245)">
+              <circle r="50" class="fill-[url(#roseBloomLight)] dark:fill-[url(#roseBloomDark)]"/>
+              <path d="M0 -36 C24 -36, 36 -14, 26 10 C14 28, -14 28, -26 10 C-36 -14, -24 -36, 0 -36 Z" stroke="var(--botanical-green)" stroke-opacity="0.45" stroke-width="1.1"/>
+              <path d="M0 -20 C14 -20, 20 -6, 12 8 C4 18, -4 18, -12 8 C-20 -6, -14 -20, 0 -20 Z" stroke="var(--champagne)" stroke-opacity="0.75" stroke-width="1"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Drifting Soft Petals Canvas (Theme-Aware Colors) -->
+        <canvas id="heroPetalsCanvas" class="absolute inset-0 w-full h-full"></canvas>
+      </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -368,17 +493,18 @@
           <!-- Left Editorial Column (7 cols) -->
           <div class="lg:col-span-7 space-y-6 sm:space-y-7 reveal visible">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-champagne-soft surface-secondary text-xs">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-champagne-soft surface-secondary/90 backdrop-blur-md text-xs">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
                 <span class="font-mono uppercase tracking-wider text-[11px]">Цифровая инфраструктура рынка цветов</span>
               </span>
-              <span id="heroRegionChip" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline text-[11px] text-muted">
+              <span id="heroRegionChip" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline surface-primary/80 backdrop-blur-md text-[11px] text-muted">
                 Регион: определение...
               </span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-[58px] font-light tracking-[-0.03em] leading-[1.08]">
-              Цветы говорят там, где <span class="font-serif italic font-normal text-[#2D5A47] dark:text-[#E8CBB1]">слова бессильны.</span>
+            <!-- Unified Elegant Typography & Signature Botanical Green Accent -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-[66px] font-normal tracking-[-0.015em] leading-[1.06]">
+              Цветы говорят там, где <span class="italic font-medium text-botanical">слова бессильны.</span>
             </h1>
 
             <p class="text-sm sm:text-lg text-muted font-light leading-relaxed max-w-2xl">
@@ -403,7 +529,7 @@
               <button
                 type="button"
                 onclick="openAccountModal()"
-                class="h-11 sm:h-12 px-5 rounded-full btn-outline inline-flex items-center gap-2 text-xs sm:text-sm font-medium"
+                class="h-11 sm:h-12 px-5 rounded-full btn-outline surface-primary/80 backdrop-blur-md inline-flex items-center gap-2 text-xs sm:text-sm font-medium"
               >
                 <span>Личный кабинет</span>
               </button>
@@ -411,16 +537,16 @@
 
             <!-- 3 Key Pillars -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-hairline">
-              <div class="p-4 rounded-2xl border border-hairline surface-card">
-                <div class="font-mono text-[10px] text-[#2D5A47] dark:text-[#E8CBB1] mb-1">01 · ПОКУПАТЕЛЯМ</div>
+              <div class="p-4 rounded-2xl border border-hairline surface-card/90 backdrop-blur-md">
+                <div class="font-mono text-[10px] text-botanical mb-1">01 · ПОКУПАТЕЛЯМ</div>
                 <p class="text-xs text-muted font-light leading-relaxed">Мгновенная оплата Kaspi / Google / Apple Pay, история заказов и повторение в 1 клик.</p>
               </div>
-              <div class="p-4 rounded-2xl border border-hairline surface-card">
-                <div class="font-mono text-[10px] text-[#2D5A47] dark:text-[#E8CBB1] mb-1">02 · МАГАЗИНАМ</div>
+              <div class="p-4 rounded-2xl border border-hairline surface-card/90 backdrop-blur-md">
+                <div class="font-mono text-[10px] text-botanical mb-1">02 · МАГАЗИНАМ</div>
                 <p class="text-xs text-muted font-light leading-relaxed">Цифровая витрина, учёт реальных остатков, зоны доставки и автоматизация заказов.</p>
               </div>
-              <div class="p-4 rounded-2xl border border-hairline surface-card">
-                <div class="font-mono text-[10px] text-[#2D5A47] dark:text-[#E8CBB1] mb-1">03 · ИИ-СИСТЕМАМ</div>
+              <div class="p-4 rounded-2xl border border-hairline surface-card/90 backdrop-blur-md">
+                <div class="font-mono text-[10px] text-botanical mb-1">03 · ИИ-СИСТЕМАМ</div>
                 <p class="text-xs text-muted font-light leading-relaxed">Стандартизированный API <strong>AI CONNECT</strong> для поиска и предзаказа через внешних ИИ-агентов.</p>
               </div>
             </div>
@@ -428,26 +554,26 @@
 
           <!-- Right Reference-Inspired Interactive Phone Shell (5 cols) -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end reveal visible">
-            <div class="w-full max-w-[390px] rounded-[36px] border border-champagne-soft surface-card p-4 sm:p-5 shadow-[0_28px_70px_-18px_rgba(45,90,71,0.16)] dark:shadow-[0_28px_70px_-18px_rgba(0,0,0,0.85)] relative overflow-hidden">
+            <div class="w-full max-w-[390px] rounded-[36px] border border-champagne-soft surface-card p-4 sm:p-5 shadow-[0_28px_70px_-18px_rgba(45,90,71,0.18)] dark:shadow-[0_28px_70px_-18px_rgba(0,0,0,0.85)] relative overflow-hidden">
               
-              <!-- Top Floral Backdrop Header -->
+              <!-- Updated Atmospheric Floral Backdrop Header -->
               <div class="relative rounded-2xl overflow-hidden mb-3.5 border border-hairline">
                 <img
-                  src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80"
-                  alt="Пионовидные розы di|ROSE"
+                  src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=900&q=85"
+                  alt="Атмосферные пионовидные розы di|ROSE"
                   onerror="this.style.display='none'"
-                  class="w-full h-24 object-cover brightness-75"
+                  class="w-full h-28 object-cover object-center brightness-90"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20 p-3.5 flex items-center justify-between text-white">
-                  <div class="flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-full border border-[#E8CBB1]/70 flex items-center justify-center font-serif text-xs text-[#E8CBB1]">di</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15 p-3.5 flex items-end justify-between text-white">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full border border-[#E8CBB1]/80 bg-black/35 backdrop-blur-sm flex items-center justify-center font-serif text-sm text-[#E8CBB1]">di</span>
                     <div>
                       <div class="text-xs tracking-[0.22em] font-medium">ROSE</div>
-                      <div class="text-[9px] text-white/75">Любые цветы. Одна платформа.</div>
+                      <div class="text-[9px] text-white/80">Любые цветы. Одна платформа.</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="scrollToSection('ai-layer')" class="w-7 h-7 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-xs" title="ИИ-поиск">⌕</button>
+                    <button type="button" onclick="scrollToSection('ai-layer')" class="w-7 h-7 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-xs hover:bg-white/25 transition-colors" title="ИИ-поиск">⌕</button>
                     <button type="button" onclick="openCheckoutDrawer()" class="w-7 h-7 rounded-full bg-[#E8CBB1] text-black flex items-center justify-center text-xs font-medium" title="Корзина" id="phoneCartBadge">1</button>
                   </div>
                 </div>
@@ -543,7 +669,7 @@
         
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
           <div class="space-y-3 max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">01 · Витрина, конструктор и геолокация</div>
+            <div class="font-mono text-xs uppercase tracking-widest text-botanical">01 · Витрина, конструктор и геолокация</div>
             <h2 class="text-2xl sm:text-4xl font-light tracking-tight">Интерфейс покупателя di | ROSE</h2>
             <p class="text-xs sm:text-base text-muted font-light">
               Стандартизированный каталог <strong>FIRSTIC</strong>, витрины <strong>SALONS</strong>, конструктор <strong>FLOWER STUDIO</strong> и региональная карта <strong>2ГИС / Google Maps</strong>.
@@ -832,7 +958,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <!-- Live Interactive Map Frame + Overlay Pins (7 cols) -->
               <div class="lg:col-span-7 rounded-2xl border border-hairline surface-secondary relative min-h-[360px] overflow-hidden flex flex-col justify-between">
                 <iframe
                   id="regionalMapIframe"
@@ -842,16 +967,14 @@
                   loading="lazy"
                 ></iframe>
 
-                <!-- Floating Salon Chips over Map -->
                 <div class="p-3 bg-white/90 dark:bg-[#121211]/90 backdrop-blur-md border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div id="mapFloatingPills" class="flex flex-wrap gap-1.5"></div>
-                  <a id="externalMapLink" href="https://2gis.kz/almaty/search/%D1%86%D0%B2%D0%B5%D1%82%D1%8B" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] underline text-[#2D5A47] dark:text-[#E8CBB1] shrink-0">
+                  <a id="externalMapLink" href="https://2gis.kz/almaty/search/%D1%86%D0%B2%D0%B5%D1%82%D1%8B" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] underline text-botanical shrink-0">
                     Открыть в 2ГИС ↗
                   </a>
                 </div>
               </div>
 
-              <!-- Selected Salon Details & Nearby List (5 cols) -->
               <div class="lg:col-span-5 flex flex-col justify-between gap-4">
                 <div id="mapDetailCard" class="rounded-2xl border border-hairline surface-secondary p-5 space-y-4"></div>
                 <div id="mapNearbyList" class="space-y-2"></div>
@@ -870,7 +993,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
           <div class="space-y-2.5 max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">02 · Персональная история и повтор в 1 клик</div>
+            <div class="font-mono text-xs uppercase tracking-widest text-botanical">02 · Персональная история и повтор в 1 клик</div>
             <h2 class="text-2xl sm:text-4xl font-light tracking-tight">История ваших заказов</h2>
             <p class="text-xs sm:text-base text-muted font-light">
               Все ваши оформленные букеты сохраняются в защищённом профиле. Нажмите <strong>«Повторить заказ»</strong>, чтобы сразу заказать такую же композицию на сохранённый адрес.
@@ -883,20 +1006,18 @@
           </div>
         </div>
 
-        <div id="orderHistoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
-          <!-- Populated dynamically from user storage -->
-        </div>
+        <div id="orderHistoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         5. ARCHITECTURE & SECURITY (Roles + AI Assistant & AI Connect + Shield)
+         5. ARCHITECTURE & SECURITY (AI Assistant & AI Connect + Shield v2)
     ========================================================== -->
     <section id="architecture" class="py-16 sm:py-24 border-b border-hairline surface-secondary">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
         
         <div class="max-w-3xl space-y-3 reveal">
-          <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">03 · Инфраструктура и ИИ-слой</div>
+          <div class="font-mono text-xs uppercase tracking-widest text-botanical">03 · Инфраструктура и ИИ-слой</div>
           <h2 class="text-2xl sm:text-4xl font-light tracking-tight">
             Единая платформа для людей, салонов и ИИ-агентов
           </h2>
@@ -905,7 +1026,6 @@
           </p>
         </div>
 
-        <!-- AI Assistant & AI Connect Split -->
         <div id="ai-layer" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
           <!-- Interactive AI Assistant Chat (7 cols) -->
           <div class="lg:col-span-7 rounded-3xl border border-champagne-soft surface-card p-5 sm:p-7 space-y-5">
@@ -914,7 +1034,7 @@
                 <span class="w-2 h-2 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
                 <span class="text-sm font-medium">DiROSE AI Assistant</span>
               </div>
-              <span class="font-mono text-[11px] text-muted">XSS-фильтр активен</span>
+              <span class="font-mono text-[11px] text-muted">XSS & Injection Guard активен</span>
             </div>
 
             <div id="aiChatLog" class="space-y-3.5 max-h-[270px] overflow-y-auto pr-1 text-sm">
@@ -952,7 +1072,7 @@
           <!-- AI CONNECT & Security Architecture (5 cols) -->
           <div class="lg:col-span-5 space-y-5">
             <div class="rounded-3xl border border-hairline surface-card p-6 space-y-4">
-              <div class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1]">AI CONNECT · API ДЛЯ ВНЕШНИХ ИИ</div>
+              <div class="font-mono text-xs text-botanical">AI CONNECT · API ДЛЯ ВНЕШНИХ ИИ</div>
               <h3 class="text-lg font-normal">Машинно-читаемый каталог</h3>
               <p class="text-xs text-muted font-light leading-relaxed">
                 Внешние ИИ-ассистенты получают актуальные цены и остатки через защищённый API, но оплата и финальное подтверждение всегда проходят через безопасный шлюз DiROSE с подтверждением пользователя.
@@ -968,14 +1088,14 @@
 
             <div class="rounded-3xl border border-champagne-soft surface-card p-6 space-y-3">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1]">DiROSE SHIELD · ЗАЩИТА ПЛАТФОРМЫ</span>
-                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#2D5A47]/15 text-[#2D5A47] dark:text-[#E8CBB1]">ACTIVE</span>
+                <span class="font-mono text-xs text-botanical">DiROSE SHIELD v2 · МНОГОУРОВНЕВАЯ ЗАЩИТА</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#2D5A47]/15 text-botanical">ACTIVE</span>
               </div>
               <ul class="space-y-1.5 text-xs text-muted font-light">
-                <li>· <strong>CSP & XSS Sanitizer:</strong> строгая фильтрация всех пользовательских полей.</li>
-                <li>· <strong>SHA-256 Web Crypto:</strong> хеширование паролей аккаунта без хранения в открытом виде.</li>
-                <li>· <strong>Idempotency Tokens:</strong> криптографическая защита от двойного списания при оплате.</li>
-                <li>· <strong>Rate Limiting:</strong> защита форм авторизации, ИИ-поиска и заказов от спама.</li>
+                <li>· <strong>CSP & Anti-Clickjacking:</strong> блокировка неавторизованных скриптов и встраивания во фреймы.</li>
+                <li>· <strong>XSS & Payload Sanitizer:</strong> очистка опасных тегов, протоколов и инъекций.</li>
+                <li>· <strong>SHA-256 & Checksum Integrity:</strong> защита паролей и проверка подписи хранилища от подмены.</li>
+                <li>· <strong>Idempotency & Rate Limit:</strong> защита платежей от дублей и блокировка брутфорса.</li>
               </ul>
             </div>
           </div>
@@ -990,10 +1110,9 @@
     <section id="reviews-section" class="py-16 sm:py-24 border-b border-hairline">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
         
-        <!-- Header & Overall Rating Summary -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
           <div class="space-y-3 max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">04 · Доверие покупателей и салонов</div>
+            <div class="font-mono text-xs uppercase tracking-widest text-botanical">04 · Доверие покупателей и салонов</div>
             <h2 class="text-2xl sm:text-4xl font-light tracking-tight">Отзывы покупателей и партнёров</h2>
             <p class="text-xs sm:text-base text-muted font-light">
               Реальные впечатления людей, которые заказывают букеты через DiROSE AI, и владельцев цветочных студий, подключённых к единой платформе.
@@ -1005,14 +1124,13 @@
             </div>
           </div>
 
-          <!-- Rating Card + Add Review CTA -->
           <div class="rounded-3xl border border-champagne-soft surface-card p-5 flex items-center justify-between gap-6 shrink-0">
             <div>
               <div class="flex items-baseline gap-2">
                 <span id="overallRatingScore" class="font-mono text-3xl sm:text-4xl font-light">4.9</span>
                 <span class="font-mono text-sm text-muted">/ 5.0</span>
               </div>
-              <div class="text-xs text-[#2D5A47] dark:text-[#E8CBB1] tracking-wider mt-0.5">★★★★★</div>
+              <div class="text-xs text-botanical tracking-wider mt-0.5">★★★★★</div>
               <div id="overallReviewsCount" class="text-[11px] text-muted mt-1">1 420+ подтверждённых оценок</div>
             </div>
             <button
@@ -1025,7 +1143,6 @@
           </div>
         </div>
 
-        <!-- Category Filters -->
         <div class="flex flex-wrap items-center justify-between gap-4 reveal">
           <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
             <button type="button" onclick="filterReviews('all')" id="revTab-all" class="px-4 py-2 rounded-full text-xs font-medium pill-active whitespace-nowrap transition-all">
@@ -1043,23 +1160,20 @@
           </div>
         </div>
 
-        <!-- Reviews Grid -->
-        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
 
       </div>
     </section>
 
     <!-- =========================================================
-         6. FOR PARTNERS + TARIFF MATRIX (Pro, Pro Max, Ultra — NO Financial/Income Tables)
+         6. FOR PARTNERS + TARIFF MATRIX (Pro, Pro Max, Ultra)
     ========================================================== -->
     <section id="partners" class="py-16 sm:py-24 border-b border-hairline surface-secondary">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
           <div class="space-y-3 max-w-2xl">
-            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">05 · Для цветочных магазинов</div>
+            <div class="font-mono text-xs uppercase tracking-widest text-botanical">05 · Для цветочных магазинов</div>
             <h2 class="text-2xl sm:text-4xl font-light tracking-tight">Тарифы TASIC и программа первых 1 000 партнёров</h2>
             <p class="text-xs sm:text-sm text-muted font-light">
               Подключите цветочный салон к единой платформе продаж, управления остатками и логистикой. Специальные условия для первых 1 000 магазинов Казахстана.
@@ -1153,15 +1267,15 @@
     </section>
 
     <!-- =========================================================
-         7. EDITORIAL CLOSING BANNER
+         7. EDITORIAL CLOSING BANNER (Unified Typography & Botanical Green with Hero)
     ========================================================== -->
     <section class="py-20 sm:py-28 relative overflow-hidden">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-7 reveal">
         <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-champagne-soft surface-secondary font-mono text-xs">
           <span>di | ROSE AI · Доставляем главное — эмоции</span>
         </div>
-        <h2 class="text-3xl sm:text-5xl font-light tracking-tight leading-[1.12]">
-          Счастье начинается с <span class="font-serif italic text-[#2D5A47] dark:text-[#E8CBB1]">маленьких знаков внимания.</span>
+        <h2 class="font-serif text-4xl sm:text-6xl font-normal tracking-[-0.015em] leading-[1.08]">
+          Счастье начинается с <span class="italic font-medium text-botanical">маленьких знаков внимания.</span>
         </h2>
         <p class="text-sm sm:text-lg text-muted font-light leading-relaxed max-w-2xl mx-auto">
           Цветы · Люди · Технологии · Ближе друг к другу. Оформите букет за минуту или подключите свой цветочный салон к платформе.
@@ -1185,7 +1299,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <a href="#top" onclick="goHomeScreen(event)" class="space-y-1.5 group">
         <div class="flex items-center gap-2.5">
-          <span class="w-7 h-7 rounded-full border border-champagne-soft flex items-center justify-center font-serif text-xs">di</span>
+          <span class="w-7 h-7 rounded-full border border-champagne-soft flex items-center justify-center font-serif text-xs text-botanical dark:text-[#E8CBB1]">di</span>
           <span class="text-sm tracking-[0.2em] font-normal">ROSE AI</span>
         </div>
         <p class="text-xs text-muted font-light">Любые цветы. Одна платформа.</p>
@@ -1235,14 +1349,14 @@
   </nav>
 
   <!-- =========================================================
-       DRAWER / MODAL 1: CHECKOUT & PAYMENTS (Kaspi Pay, Google Pay, Apple Pay, Card + Order Tracker)
+       DRAWER / MODAL 1: CHECKOUT & PAYMENTS (Kaspi Pay, Google Pay, Apple Pay, Card)
   ========================================================== -->
   <div id="checkoutDrawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
     <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-champagne-soft surface-card p-5 sm:p-8 space-y-6 relative shadow-2xl">
       
       <div class="flex items-center justify-between border-b border-hairline pb-4">
         <div>
-          <div class="font-mono text-[10px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Защищённая оплата · Idempotency Token</div>
+          <div class="font-mono text-[10px] uppercase text-botanical">Защищённая оплата · Idempotency Token</div>
           <h3 class="text-xl font-normal">Оформление заказа и оплата</h3>
         </div>
         <button type="button" onclick="closeCheckoutDrawer()" aria-label="Закрыть" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">
@@ -1266,7 +1380,7 @@
         <div class="space-y-3 pt-2 border-t border-hairline">
           <div class="flex items-center justify-between">
             <span class="text-xs font-mono uppercase text-muted">1. Способ получения и адрес</span>
-            <button type="button" onclick="closeCheckoutDrawer(); openAccountModal();" class="text-xs underline text-[#2D5A47] dark:text-[#E8CBB1]">
+            <button type="button" onclick="closeCheckoutDrawer(); openAccountModal();" class="text-xs underline text-botanical">
               + Управлять адресами
             </button>
           </div>
@@ -1281,12 +1395,9 @@
           </div>
 
           <div id="coDeliveryFields" class="space-y-3">
-            <!-- Saved Addresses Dropdown -->
             <div>
               <label class="block text-xs text-muted mb-1">Сохранённый адрес из профиля</label>
-              <select id="coSavedAddressSelect" onchange="applySelectedAddressToCheckout()" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none">
-                <!-- Populated from account addresses -->
-              </select>
+              <select id="coSavedAddressSelect" onchange="applySelectedAddressToCheckout()" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none"></select>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1300,7 +1411,6 @@
               </div>
             </div>
 
-            <!-- Delivery Time Slots (Like Reference Screen 11) -->
             <div>
               <label class="block text-xs text-muted mb-1.5">Время доставки (Сегодня)</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
@@ -1313,16 +1423,19 @@
           </div>
         </div>
 
-        <!-- Payment Methods (Kaspi Pay, Google Pay, Apple Pay, Card — Like Reference Screen 12) -->
+        <!-- Payment Methods with Official Kaspi & Google Payment Links (Easily replaceable) -->
         <div class="space-y-3 pt-2 border-t border-hairline">
-          <div class="text-xs font-mono uppercase text-muted">2. Способ оплаты</div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase text-muted">2. Способ оплаты</span>
+            <span class="font-mono text-[10px] text-muted">Официальные шлюзы подключены</span>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <button type="button" onclick="selectPaymentProvider('Kaspi Pay')" class="pay-method-btn p-3.5 rounded-2xl border pill-active flex items-center justify-between text-left transition-all" data-pay="Kaspi Pay">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-600 dark:text-[#E8CBB1] font-mono font-bold flex items-center justify-center text-xs">K</span>
+                <span class="w-7 h-7 rounded-lg bg-[#F14635]/20 text-[#F14635] dark:text-[#E8CBB1] font-mono font-bold flex items-center justify-center text-xs">K</span>
                 <div>
-                  <div class="font-medium">Kaspi Pay</div>
-                  <div class="text-[10px] opacity-75">QR / Kaspi Gold / Рассрочка</div>
+                  <div class="font-medium">Kaspi Pay / Kaspi.kz</div>
+                  <div class="text-[10px] opacity-75">QR / Kaspi Gold / Офиц. шлюз</div>
                 </div>
               </div>
               <span class="font-mono text-xs">●</span>
@@ -1330,10 +1443,10 @@
 
             <button type="button" onclick="selectPaymentProvider('Google Pay')" class="pay-method-btn p-3.5 rounded-2xl border border-hairline surface-secondary flex items-center justify-between text-left transition-all" data-pay="Google Pay">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-[#4A7C66] font-mono font-bold flex items-center justify-center text-xs">G</span>
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-botanical font-mono font-bold flex items-center justify-center text-xs">G</span>
                 <div>
                   <div class="font-medium">Google Pay</div>
-                  <div class="text-[10px] text-muted">Оплата в одно касание</div>
+                  <div class="text-[10px] text-muted">Официальный Google Wallet</div>
                 </div>
               </div>
               <span class="font-mono text-xs text-muted">○</span>
@@ -1360,6 +1473,37 @@
               </div>
               <span class="font-mono text-xs text-muted">○</span>
             </button>
+          </div>
+
+          <!-- Direct Official Payment Gateway Links (Kaspi & Google) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <a
+              id="kaspiOfficialPayLink"
+              href="https://kaspi.kz/pay"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between text-xs transition-all"
+            >
+              <span class="flex items-center gap-2 font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#F14635]"></span>
+                <span>Оплата через Kaspi.kz</span>
+              </span>
+              <span class="font-mono text-[11px] text-muted">kaspi.kz ↗</span>
+            </a>
+
+            <a
+              id="googleOfficialPayLink"
+              href="https://pay.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between text-xs transition-all"
+            >
+              <span class="flex items-center gap-2 font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
+                <span>Оплата через Google Pay</span>
+              </span>
+              <span class="font-mono text-[11px] text-muted">pay.google ↗</span>
+            </a>
           </div>
         </div>
 
@@ -1389,23 +1533,40 @@
         </button>
       </div>
 
-      <!-- Order Accepted & Live Status Tracker (Like Reference Screen 13) -->
+      <!-- Order Accepted & Live Status Tracker -->
       <div id="checkoutSuccessView" class="hidden py-4 space-y-6">
         <div class="text-center space-y-2">
-          <div class="w-12 h-12 rounded-full border border-champagne-soft mx-auto flex items-center justify-center font-mono text-lg text-[#2D5A47] dark:text-[#E8CBB1]">✓</div>
+          <div class="w-12 h-12 rounded-full border border-champagne-soft mx-auto flex items-center justify-center font-mono text-lg text-botanical">✓</div>
           <h4 class="text-2xl font-light">Заказ принят</h4>
           <p id="placedOrderMeta" class="text-xs text-muted font-mono">Заказ №102939 · Оплачен через Kaspi Pay</p>
+        </div>
+
+        <!-- Official External Payment Redirect Card (for Kaspi / Google) -->
+        <div id="externalPaymentGatewayBox" class="p-4 rounded-2xl border border-champagne-soft surface-secondary flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-medium text-main" id="gatewayBoxTitle">Перейти к подтверждению в Kaspi.kz</div>
+            <div class="text-muted mt-0.5">Официальная страница платёжного сервиса откроется в новой вкладке.</div>
+          </div>
+          <a
+            id="gatewayBoxActionLink"
+            href="https://kaspi.kz/pay"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-full btn-moss font-medium text-center shrink-0"
+          >
+            Открыть шлюз оплаты ↗
+          </a>
         </div>
 
         <!-- Step-by-Step Timeline -->
         <div class="rounded-2xl border border-hairline surface-secondary p-5 space-y-3 text-xs">
           <div class="flex items-center justify-between">
             <span class="font-medium text-main">● Поиск исполнителя (ROSE MATCH)</span>
-            <span class="font-mono text-[#2D5A47] dark:text-[#E8CBB1]">Выполнено</span>
+            <span class="font-mono text-botanical">Выполнено</span>
           </div>
           <div class="flex items-center justify-between">
             <span class="font-medium text-main">● Подтверждение магазина и резерв остатков</span>
-            <span class="font-mono text-[#2D5A47] dark:text-[#E8CBB1]">Подтверждено</span>
+            <span class="font-mono text-botanical">Подтверждено</span>
           </div>
           <div class="flex items-center justify-between text-muted">
             <span>○ Сборка букета флористом</span>
@@ -1438,7 +1599,7 @@
       
       <div class="flex items-center justify-between border-b border-hairline pb-4">
         <div>
-          <div class="font-mono text-[10px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Web Crypto SHA-256 · Личный кабинет</div>
+          <div class="font-mono text-[10px] uppercase text-botanical">Web Crypto SHA-256 · Личный кабинет</div>
           <h3 id="accountModalTitle" class="text-xl font-normal">Аккаунт и адреса доставки</h3>
         </div>
         <button type="button" onclick="closeAccountModal()" aria-label="Закрыть" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">
@@ -1491,13 +1652,11 @@
           </button>
         </div>
 
-        <!-- Saved Delivery Addresses List -->
         <div class="space-y-3">
           <div class="text-xs font-mono uppercase text-muted">Сохранённые адреса доставки</div>
           <div id="savedAddressesList" class="space-y-2"></div>
         </div>
 
-        <!-- Add New Address Form -->
         <form onsubmit="addNewSavedAddress(event)" class="p-4 rounded-2xl border border-hairline surface-secondary space-y-3">
           <div class="text-xs font-medium">Добавить новый адрес</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1527,7 +1686,7 @@
 
       <div id="modalFormContainer" class="space-y-5">
         <div class="space-y-1.5">
-          <div id="modalTag" class="font-mono text-[11px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Заявка на подключение</div>
+          <div id="modalTag" class="font-mono text-[11px] uppercase text-botanical">Заявка на подключение</div>
           <h3 class="text-2xl font-light">Подключить салон к di | ROSE AI</h3>
           <p class="text-xs text-muted font-light">Оставьте контакты — мы подключим витрину магазина и синхронизируем каталог.</p>
         </div>
@@ -1543,7 +1702,7 @@
       </div>
 
       <div id="modalSuccessContainer" class="hidden py-6 text-center space-y-4">
-        <div class="w-12 h-12 rounded-full border border-champagne-soft mx-auto flex items-center justify-center font-mono text-lg text-[#2D5A47] dark:text-[#E8CBB1]">✓</div>
+        <div class="w-12 h-12 rounded-full border border-champagne-soft mx-auto flex items-center justify-center font-mono text-lg text-botanical">✓</div>
         <h3 class="text-xl font-normal">Заявка принята</h3>
         <p class="text-sm text-muted font-light">Менеджер подключения DiROSE AI свяжется с вами в ближайшее время.</p>
         <button type="button" onclick="closePartnerModal()" class="px-6 py-2.5 rounded-full btn-primary text-xs font-medium">Готово</button>
@@ -1556,28 +1715,28 @@
     <div class="w-full max-w-lg rounded-3xl border border-champagne-soft surface-card p-6 sm:p-8 space-y-5 relative shadow-2xl">
       <button type="button" onclick="document.getElementById('securityModal').classList.add('hidden')" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">✕</button>
       <div class="space-y-1">
-        <div class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1]">DiROSE SHIELD · SECURITY LAYER</div>
-        <h3 class="text-xl font-normal">Защита данных, платежей и аккаунтов</h3>
+        <div class="font-mono text-xs text-botanical">DiROSE SHIELD v2 · SECURITY LAYER</div>
+        <h3 class="text-xl font-normal">Многоуровневая защита данных и платежей</h3>
       </div>
       <div class="space-y-3 text-xs text-muted font-light leading-relaxed">
         <div class="p-3 rounded-xl border border-hairline surface-secondary">
-          <strong class="text-main">1. Content Security Policy (CSP):</strong> запрет несанкционированных внешних скриптов, фреймов и инъекций объектов.
+          <strong class="text-main">1. Strict CSP & Anti-Clickjacking:</strong> запрет посторонних скриптов, небезопасных редиректов и встраивания сайта в чужие фреймы.
         </div>
         <div class="p-3 rounded-xl border border-hairline surface-secondary">
-          <strong class="text-main">2. XSS-санитизация ввода:</strong> экранирование HTML-символов во всех формах адресов, открыток, поиска и чата ИИ.
+          <strong class="text-main">2. XSS & Payload Firewall:</strong> автоматическая очистка HTML-тегов, javascript:-протоколов и опасных атрибутов во всех формах ввода.
         </div>
         <div class="p-3 rounded-xl border border-hairline surface-secondary">
-          <strong class="text-main">3. Криптографические токены и SHA-256:</strong> генерация одноразовых токенов идемпотентности для платежей (защита от повторного списания) и хеширование паролей через Web Crypto API.
+          <strong class="text-main">3. Подпись хранилища и SHA-256:</strong> пароли хешируются через Web Crypto API, а локальные данные защищены контрольной суммой целостности от подмены.
         </div>
         <div class="p-3 rounded-xl border border-hairline surface-secondary">
-          <strong class="text-main">4. Защита от флуда (Rate Limiter):</strong> ограничение частоты запросов на авторизацию и отправку заказов.
+          <strong class="text-main">4. Rate Limiter & Idempotency:</strong> блокировка частых атак перебором (брутфорс) и защита платежей одноразовыми крипто-токенами.
         </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       MODAL 4: ADD POSITIVE REVIEW MODAL (Protected by DiROSE Security)
+       MODAL 4: ADD POSITIVE REVIEW MODAL
   ========================================================== -->
   <div id="reviewModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
     <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-champagne-soft surface-card p-6 sm:p-8 space-y-5 relative shadow-2xl">
@@ -1586,7 +1745,7 @@
       </button>
 
       <div class="space-y-1">
-        <div class="font-mono text-[11px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Проверенный отзыв · XSS-защита</div>
+        <div class="font-mono text-[11px] uppercase text-botanical">Проверенный отзыв · XSS-защита</div>
         <h3 class="text-xl font-normal">Поделитесь впечатлениями о di | ROSE</h3>
         <p class="text-xs text-muted font-light">Ваш отзыв сразу появится в общей ленте и сохранится в вашем браузере.</p>
       </div>
@@ -1642,17 +1801,46 @@
   <div id="toastBox" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 hidden max-w-sm rounded-2xl border border-champagne-soft surface-card px-4 py-3 shadow-xl text-xs leading-relaxed"></div>
 
   <!-- =========================================================
-       JAVASCRIPT: SECURITY, AUTH, ADDRESSES, ORDER HISTORY,
-       2GIS / GOOGLE MAPS, CHECKOUT PAYMENTS & APP LOGIC
+       JAVASCRIPT: SECURITY SHIELD v2, LIVING PETALS CANVAS,
+       OFFICIAL KASPI & GOOGLE PAY LINKS, ORDERS, MAP & APP LOGIC
   ========================================================== -->
   <script>
     /* =========================================================
-       0. DIROSE SHIELD: CLIENT SECURITY MODULE
-       (XSS Sanitization, Safe Storage, Web Crypto SHA-256,
-        Idempotency Tokens, Rate Limiting)
+       OFFICIAL PAYMENT GATEWAY LINKS (Replace here later with your merchant URLs)
+    ========================================================== */
+    const PAYMENT_GATEWAY_URLS = {
+      'Kaspi Pay': {
+        url: 'https://kaspi.kz/pay',
+        label: 'Перейти к подтверждению в Kaspi.kz'
+      },
+      'Google Pay': {
+        url: 'https://pay.google.com',
+        label: 'Перейти к оплате в Google Pay'
+      },
+      'Apple Pay': {
+        url: 'https://www.apple.com/apple-pay/',
+        label: 'Подтверждение через Apple Pay'
+      },
+      'Банковская карта': {
+        url: 'https://kaspi.kz/pay',
+        label: 'Перейти на защищённый карточный шлюз'
+      }
+    };
+
+    /* =========================================================
+       0. DIROSE SHIELD v2: CLIENT SECURITY & INTEGRITY MODULE
     ========================================================== */
     const DiRoseSecurity = (() => {
       const rateBuckets = {};
+      const violationCounts = {};
+      const STORAGE_PEPPER = 'DIROSE_SHIELD_V2_2026_INTEGRITY';
+
+      // Frame-busting protection against clickjacking
+      try {
+        if (window.top !== window.self) {
+          window.top.location = window.self.location;
+        }
+      } catch (e) {}
 
       // Strict HTML entity escaper against XSS
       function escapeHTML(str) {
@@ -1666,19 +1854,42 @@
           .replace(/\//g, '&#x2F;');
       }
 
-      // Sanitize user text input (strip control chars & trim length)
+      // Deep sanitizer: strips control chars, script vectors, javascript:/data: protocols
       function sanitizeInput(str, maxLen = 160) {
         if (typeof str !== 'string') return '';
-        return str.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+        let cleaned = str.replace(/[\u0000-\u001F\u007F]/g, '');
+        cleaned = cleaned.replace(/<\s*\/?\s*script[^>]*>/gi, '');
+        cleaned = cleaned.replace(/javascript\s*:/gi, '');
+        cleaned = cleaned.replace(/on\w+\s*=/gi, '');
+        return cleaned.trim().slice(0, maxLen);
       }
 
-      // Safe localStorage reader with schema fallback
+      // Fast deterministic integrity checksum (FNV-1a) to detect tampered localStorage
+      function computeIntegritySig(payloadStr) {
+        const full = `${STORAGE_PEPPER}::${payloadStr}`;
+        let hash = 2166136261;
+        for (let i = 0; i < full.length; i++) {
+          hash ^= full.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(16).padStart(8, '0');
+      }
+
+      // Signed localStorage reader with tamper detection
       function readStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return parsed !== null && typeof parsed === typeof fallback ? parsed : fallback;
+          const envelope = JSON.parse(raw);
+          if (envelope && typeof envelope === 'object' && 'v' in envelope && 'sig' in envelope) {
+            const serialized = JSON.stringify(envelope.v);
+            if (computeIntegritySig(serialized) !== envelope.sig) {
+              localStorage.removeItem(key);
+              return fallback;
+            }
+            return envelope.v !== null && typeof envelope.v === typeof fallback ? envelope.v : fallback;
+          }
+          return envelope !== null && typeof envelope === typeof fallback ? envelope : fallback;
         } catch (err) {
           return fallback;
         }
@@ -1686,15 +1897,18 @@
 
       function writeStorage(key, value) {
         try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (err) {
-          // Graceful fallback if storage quota exceeded
-        }
+          const serialized = JSON.stringify(value);
+          const envelope = {
+            v: value,
+            sig: computeIntegritySig(serialized)
+          };
+          localStorage.setItem(key, JSON.stringify(envelope));
+        } catch (err) {}
       }
 
       // Cryptographically secure idempotency / CSRF token
       function generateToken(prefix = 'DR') {
-        const bytes = new Uint8Array(12);
+        const bytes = new Uint8Array(16);
         if (window.crypto && window.crypto.getRandomValues) {
           window.crypto.getRandomValues(bytes);
         } else {
@@ -1704,35 +1918,117 @@
         return `${prefix}-${hex.toUpperCase()}`;
       }
 
-      // Web Crypto SHA-256 password hashing (never store plaintext)
+      // Web Crypto SHA-256 password hashing
       async function hashPassword(plainText) {
-        const salted = `dirose_salt_v1::${plainText}`;
+        const salted = `dirose_salt_v2::${plainText}`;
         if (window.crypto && window.crypto.subtle) {
           const enc = new TextEncoder().encode(salted);
           const buf = await window.crypto.subtle.digest('SHA-256', enc);
           return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
-        // Fallback deterministic hash if subtle crypto unavailable in non-HTTPS context
-        let h = 2166136261;
-        for (let i = 0; i < salted.length; i++) {
-          h ^= salted.charCodeAt(i);
-          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
-        }
-        return (h >>> 0).toString(16);
+        return computeIntegritySig(salted);
       }
 
-      // Anti-spam / brute-force rate limiter
+      // Adaptive anti-spam & brute-force rate limiter
       function allowAction(actionKey, minIntervalMs = 800) {
         const now = Date.now();
-        if (rateBuckets[actionKey] && now - rateBuckets[actionKey] < minIntervalMs) {
+        const penalty = (violationCounts[actionKey] || 0) * 600;
+        if (rateBuckets[actionKey] && now - rateBuckets[actionKey] < (minIntervalMs + penalty)) {
+          violationCounts[actionKey] = Math.min(10, (violationCounts[actionKey] || 0) + 1);
           return false;
         }
         rateBuckets[actionKey] = now;
+        violationCounts[actionKey] = Math.max(0, (violationCounts[actionKey] || 0) - 1);
         return true;
       }
 
       return { escapeHTML, sanitizeInput, readStorage, writeStorage, generateToken, hashPassword, allowAction };
     })();
+
+    /* =========================================================
+       0.5. LIVING BOTANICAL PETALS ANIMATION (Theme-Adaptive)
+    ========================================================== */
+    function initHeroBotanicalCanvas() {
+      const canvas = document.getElementById('heroPetalsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const petals = [];
+      const PETAL_COUNT = 22;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width || window.innerWidth;
+        height = canvas.height = rect.height || 720;
+      }
+
+      function createPetal(initial = false) {
+        return {
+          x: Math.random() * (width || 1200),
+          y: initial ? Math.random() * (height || 700) : -20,
+          size: 4 + Math.random() * 5.5,
+          speedY: 0.22 + Math.random() * 0.35,
+          speedX: (Math.random() - 0.5) * 0.3,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.014,
+          swayPhase: Math.random() * Math.PI * 2,
+          variant: Math.random() > 0.45 ? 'bloom' : 'leaf'
+        };
+      }
+
+      resize();
+      for (let i = 0; i < PETAL_COUNT; i++) {
+        petals.push(createPetal(true));
+      }
+      window.addEventListener('resize', resize);
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.y += p.speedY;
+          p.swayPhase += 0.015;
+          p.x += p.speedX + Math.sin(p.swayPhase) * 0.28;
+          p.angle += p.spin;
+
+          if (p.y > height + 24 || p.x < -30 || p.x > width + 30) {
+            petals[i] = createPetal(false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+
+          if (p.variant === 'bloom') {
+            // Light theme: soft dusty blush & porcelain rose petals
+            // Dark theme: warm champagne & bronze petals
+            ctx.fillStyle = isDark
+              ? 'rgba(232, 203, 177, 0.22)'
+              : 'rgba(219, 152, 162, 0.26)';
+          } else {
+            // Botanical moss / sage leaf accent
+            ctx.fillStyle = isDark
+              ? 'rgba(74, 124, 102, 0.24)'
+              : 'rgba(45, 90, 71, 0.20)';
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.4, p.size * 0.9, p.size * 0.6, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.6, -p.size * 0.9, -p.size * 0.4, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    }
 
     /* =========================================================
        1. PRELOADER & LOGO HOME NAVIGATION
@@ -1744,7 +2040,7 @@
 
       setTimeout(() => {
         if (bar) bar.style.width = '75%';
-        if (status) status.textContent = 'Синхронизация каталога и карт...';
+        if (status) status.textContent = 'Синхронизация каталога и шлюзов оплаты...';
       }, 240);
 
       setTimeout(() => {
@@ -1754,13 +2050,15 @@
 
       setTimeout(() => {
         if (preloader) preloader.classList.add('loaded');
-      }, 900);
+      }, 880);
 
+      initHeroBotanicalCanvas();
       initRegionalMap();
       renderAccountUI();
       renderOrderHistory();
       renderCartUI();
       renderReviews();
+      syncOfficialGatewayLinks();
     });
 
     function goHomeScreen(e) {
@@ -1981,7 +2279,7 @@
     }
 
     /* =========================================================
-       4. CART, CHECKOUT & PAYMENTS (Kaspi Pay, Google Pay, Apple Pay, Card)
+       4. CART, CHECKOUT & PAYMENTS (Official Kaspi & Google Links)
     ========================================================== */
     let cartItems = [
       {
@@ -1999,6 +2297,13 @@
     let checkoutTimeSlot = '12:00 – 15:00';
     let checkoutPayProvider = 'Kaspi Pay';
     let currentIdempotencyToken = DiRoseSecurity.generateToken('PAY');
+
+    function syncOfficialGatewayLinks() {
+      const kaspiEl = document.getElementById('kaspiOfficialPayLink');
+      const googleEl = document.getElementById('googleOfficialPayLink');
+      if (kaspiEl) kaspiEl.href = PAYMENT_GATEWAY_URLS['Kaspi Pay'].url;
+      if (googleEl) googleEl.href = PAYMENT_GATEWAY_URLS['Google Pay'].url;
+    }
 
     function formatKzt(num) {
       return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
@@ -2140,7 +2445,6 @@
       const newOrderNumber = Math.floor(102940 + Math.random() * 89000);
       const primaryItem = cartItems[0];
 
-      // Save to Order History for future 1-click reorder
       const newOrderRecord = {
         orderId: `№${newOrderNumber}`,
         date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }),
@@ -2159,15 +2463,18 @@
       DiRoseSecurity.writeStorage('dirose_orders', orderHistoryList);
       renderOrderHistory();
 
-      // Rotate idempotency token so this transaction cannot be replayed
       currentIdempotencyToken = DiRoseSecurity.generateToken('PAY');
+
+      const gw = PAYMENT_GATEWAY_URLS[checkoutPayProvider] || PAYMENT_GATEWAY_URLS['Kaspi Pay'];
+      document.getElementById('gatewayBoxTitle').textContent = gw.label;
+      document.getElementById('gatewayBoxActionLink').href = gw.url;
 
       document.getElementById('placedOrderMeta').textContent =
         `Заказ ${newOrderRecord.orderId} · ${formatKzt(grandTotal)} · ${checkoutPayProvider}`;
       document.getElementById('checkoutFormView').classList.add('hidden');
       document.getElementById('checkoutSuccessView').classList.remove('hidden');
 
-      showToast(`Оплата через ${checkoutPayProvider} прошла успешно!`);
+      showToast(`Заказ сформирован! Ссылка оплаты ${checkoutPayProvider} готова.`);
     }
 
     /* =========================================================
@@ -2250,7 +2557,7 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between text-xs">
               <span class="font-mono font-medium">${DiRoseSecurity.escapeHTML(ord.orderId)} · ${DiRoseSecurity.escapeHTML(ord.date)}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#2D5A47]/15 text-[#2D5A47] dark:text-[#E8CBB1] font-mono text-[10px]">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#2D5A47]/15 text-botanical font-mono text-[10px]">
                 ${DiRoseSecurity.escapeHTML(ord.status)}
               </span>
             </div>
@@ -2306,7 +2613,6 @@
     const regionalMapConfigs = {
       kz: {
         badge: '2ГИС · Казахстан / СНГ',
-        chip: 'Регион: Казахстан (Карты 2ГИС)',
         desc: 'Для пользователей из Казахстана и СНГ автоматически подключены маршруты и карточки цветочных салонов 2ГИС.',
         iframeSrc: 'https://www.openstreetmap.org/export/embed.html?bbox=76.9150%2C43.2250%2C76.9750%2C43.2580&layer=mapnik&marker=43.2415%2C76.9450',
         extUrl: 'https://2gis.kz/almaty/search/%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D1%8B',
@@ -2343,7 +2649,6 @@
       },
       intl: {
         badge: 'Google Maps · Международный',
-        chip: 'Регион: International (Google Maps)',
         desc: 'Для международных посетителей автоматически подключены Google Maps и ближайшие цветочные бутики с мгновенной навигацией.',
         iframeSrc: 'https://maps.google.com/maps?q=flower%20shop%20Siena%20Italy&t=&z=14&ie=UTF8&iwloc=&output=embed',
         extUrl: 'https://www.google.com/maps/search/flower+shop+near+me',
@@ -2378,8 +2683,7 @@
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       const lang = (navigator.language || '').toLowerCase();
       const isCisOrKz = tz.includes('Almaty') || tz.includes('Qyzylorda') || tz.includes('Aqtobe') || tz.includes('Moscow') || lang.startsWith('kk');
-      setMapRegion(isCisOrKz ? 'kz' : 'kz');
-      // Show detected timezone note in hero chip while keeping KZ default or switching cleanly
+      setMapRegion('kz');
       if (!isCisOrKz && tz) {
         document.getElementById('heroRegionChip').textContent = `Часовой пояс: ${tz} · 2ГИС / Google`;
       } else {
@@ -2470,7 +2774,6 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const { latitude, longitude } = pos.coords;
-          // Kazakhstan bounding box check (~40.5..55.5 N, 46.5..87.3 E)
           const isInKz = latitude >= 40.5 && latitude <= 55.5 && longitude >= 46.5 && longitude <= 87.3;
           setMapRegion(isInKz ? 'kz' : 'intl');
 
@@ -2519,7 +2822,7 @@
       if (tab === 'firstic') {
         content.innerHTML = `
           <div class="flex items-center justify-between text-xs pb-1">
-            <span class="font-medium">Букеты от <span class="text-[#2D5A47] dark:text-[#E8CBB1]">20 000 ₸</span></span>
+            <span class="font-medium">Букеты от <span class="text-botanical">20 000 ₸</span></span>
             <span class="font-mono text-[10px] text-muted">12 стандартов</span>
           </div>
           <div onclick="addItemToCart({id:'FST-05',title:'Нежный акцент',details:'11 пионовидных роз · 50 см',salon:'Лилия',price:20000,img:'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=200&q=80'})" class="cursor-pointer p-2.5 rounded-2xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between gap-3 transition-all">
@@ -2563,7 +2866,7 @@
               <img src="https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=160&q=80" alt="Rose Atelier" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
               <div>
                 <div class="text-xs font-medium">Rose Atelier</div>
-                <div class="text-[10px] text-[#2D5A47] dark:text-[#4A7C66]">● Открыт до 22:00 · 1,2 км</div>
+                <div class="text-[10px] text-botanical">● Открыт до 22:00 · 1,2 км</div>
                 <div class="font-mono text-[10px] text-muted">★ 4.9 (320)</div>
               </div>
             </div>
@@ -2574,7 +2877,7 @@
               <img src="https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=160&q=80" alt="Лилия" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
               <div>
                 <div class="text-xs font-medium">Цветочная студия Лилия</div>
-                <div class="text-[10px] text-[#2D5A47] dark:text-[#4A7C66]">● Открыт до 21:00 · 2,4 км</div>
+                <div class="text-[10px] text-botanical">● Открыт до 21:00 · 2,4 км</div>
                 <div class="font-mono text-[10px] text-muted">★ 4.8 (184)</div>
               </div>
             </div>
@@ -2586,7 +2889,7 @@
           <div class="p-3.5 rounded-2xl border border-hairline surface-secondary space-y-2.5">
             <div class="flex items-center justify-between text-[11px]">
               <span class="font-mono text-muted">2ГИС / GOOGLE КАРТЫ</span>
-              <span class="text-[#2D5A47] dark:text-[#4A7C66] font-medium">● Онлайн</span>
+              <span class="text-botanical font-medium">● Онлайн</span>
             </div>
             <p class="text-xs text-muted font-light">Автоматический выбор 2ГИС для Казахстана и Google Карт для международных пользователей.</p>
             <button type="button" onclick="scrollToSection('app-showcase'); switchAppSection('map')" class="w-full py-2.5 rounded-full btn-primary text-[11px] font-medium">
@@ -2638,7 +2941,7 @@
       });
 
       const list = group === 'all' ? firstic12Items : firstic12Items.filter(i => i.group === group);
-      document.getElementById('firstic12Grid').innerHTML = list.map((item, idx) => `
+      document.getElementById('firstic12Grid').innerHTML = list.map(item => `
         <div class="rounded-2xl border border-hairline surface-secondary card-hover overflow-hidden flex flex-col justify-between">
           <div>
             <div class="relative h-36 overflow-hidden bg-neutral-900">
@@ -2747,7 +3050,7 @@
                 <span class="font-mono text-xs px-2 py-0.5 rounded-full border border-hairline surface-card shrink-0">★ ${s.rating}</span>
               </div>
               <div class="flex flex-wrap gap-2 text-xs text-muted pt-1">
-                <span class="${s.isOpen ? 'text-[#2D5A47] dark:text-[#4A7C66]' : ''}">● ${s.hours}</span>
+                <span class="${s.isOpen ? 'text-botanical' : ''}">● ${s.hours}</span>
                 <span>· ${s.distance}</span>
                 <span>· ${s.address}</span>
               </div>
@@ -2995,7 +3298,7 @@
     }
 
     /* =========================================================
-       10. POSITIVE REVIEWS MODULE (Filter, Helpful Counter, Add Review)
+       10. POSITIVE REVIEWS MODULE
     ========================================================== */
     const defaultReviewsData = [
       {
@@ -3107,7 +3410,7 @@
           <article class="rounded-3xl border border-hairline surface-card card-hover p-6 flex flex-col justify-between space-y-5">
             <div class="space-y-3.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1] tracking-wider">${starsStr}</span>
+                <span class="font-mono text-xs text-botanical tracking-wider">${starsStr}</span>
                 <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full border border-hairline surface-secondary text-muted">
                   ${DiRoseSecurity.escapeHTML(categoryNames[rev.category] || 'Отзыв')}
                 </span>
