@@ -1,0 +1,3208 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com https://www.openstreetmap.org https://maps.google.com https://www.google.com; img-src 'self' data: https://images.unsplash.com https://placehold.co https://*.tile.openstreetmap.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; frame-src https://www.openstreetmap.org https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>di | ROSE AI — Интеллектуальная инфраструктура цветочного рынка</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            champagne: {
+              DEFAULT: '#E8CBB1',
+              soft: '#F2DEC9',
+              deep: '#C49A6C',
+            },
+            moss: {
+              DEFAULT: '#2D5A47',
+              bright: '#4A7C66',
+              soft: '#6E9A86',
+            },
+            bronze: {
+              DEFAULT: '#8E755B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =========================================================
+       BOTANICAL LUXURY PALETTE:
+       Alabaster / Obsidian + Champagne + Botanical Moss + Warm Bronze
+    ========================================================== */
+    :root {
+      --bg-primary: #FAF9F6;
+      --bg-secondary: #F2EFE9;
+      --bg-card: #FFFFFF;
+      --text-primary: #141312;
+      --text-secondary: #68635D;
+      --border-color: rgba(20, 19, 18, 0.11);
+      --border-accent: rgba(45, 90, 71, 0.34);
+      --accent-bg: #141312;
+      --accent-text: #FAF9F6;
+      --champagne: #E8CBB1;
+      --moss: #2D5A47;
+      --bronze: #8E755B;
+    }
+
+    html.dark {
+      --bg-primary: #090909;
+      --bg-secondary: #121211;
+      --bg-card: #161514;
+      --text-primary: #F7F4EF;
+      --text-secondary: #9B958E;
+      --border-color: rgba(232, 203, 177, 0.16);
+      --border-accent: rgba(232, 203, 177, 0.42);
+      --accent-bg: #E8CBB1;
+      --accent-text: #0C0B0A;
+      --champagne: #E8CBB1;
+      --moss: #4A7C66;
+      --bronze: #C49A6C;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .surface-primary {
+      background-color: var(--bg-primary);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .surface-secondary {
+      background-color: var(--bg-secondary);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .card-hover:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -15px rgba(20, 19, 18, 0.12);
+    }
+
+    html.dark .card-hover:hover {
+      box-shadow: 0 20px 45px -15px rgba(232, 203, 177, 0.11);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-muted { color: var(--text-secondary); }
+    .border-hairline { border-color: var(--border-color); }
+    .border-champagne-soft { border-color: var(--border-accent); }
+
+    .btn-primary {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -8px rgba(232, 203, 177, 0.4);
+      filter: brightness(1.04);
+    }
+
+    .btn-moss {
+      background: linear-gradient(135deg, #2D5A47 0%, #4A7C66 100%);
+      color: #FAF9F6;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-moss:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -8px rgba(45, 90, 71, 0.5);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      background-color: var(--bg-secondary);
+      border-color: var(--border-accent);
+    }
+
+    .pill-active {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      border-color: var(--accent-bg);
+    }
+
+    /* =========================================================
+       STYLIZED PRELOADER (Obsidian + Champagne + Botanical Moss)
+    ========================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #16211C 0%, #090909 72%);
+      color: #F7F4EF;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
+
+    #preloader.loaded {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes petalPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.88; }
+      50% { transform: scale(1.06) rotate(4deg); opacity: 1; }
+    }
+
+    @keyframes shimmerLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    .animate-petal {
+      animation: petalPulse 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .shimmer-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, #E8CBB1, transparent);
+      animation: shimmerLine 1.4s infinite;
+    }
+
+    /* =========================================================
+       SCROLL REVEAL & AMBIENT GLOW
+    ========================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ambient-botanical-glow {
+      background: radial-gradient(circle, rgba(74, 124, 102, 0.16) 0%, rgba(232, 203, 177, 0.10) 45%, transparent 72%);
+    }
+
+    /* Reference-style story ring (Champagne + Botanical Moss) */
+    .story-ring {
+      padding: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #E8CBB1 0%, #4A7C66 65%, #C49A6C 100%);
+      transition: transform 0.25s ease;
+    }
+    .story-ring:hover {
+      transform: scale(1.06);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-20 lg:pb-0 selection:bg-[#2D5A47] selection:text-white dark:selection:bg-[#E8CBB1] dark:selection:text-black">
+
+  <!-- =========================================================
+       0. STYLIZED BOTANICAL PRELOADER (di | ROSE AI)
+  ========================================================== -->
+  <div id="preloader" aria-label="Загрузка DiROSE AI">
+    <div class="relative flex flex-col items-center space-y-6 px-6 text-center">
+      <div class="absolute -inset-16 rounded-full bg-[#4A7C66]/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative w-24 h-24 flex items-center justify-center">
+        <svg class="w-24 h-24 animate-petal" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="46" stroke="#E8CBB1" stroke-opacity="0.35" stroke-width="1"/>
+          <circle cx="50" cy="50" r="40" stroke="#E8CBB1" stroke-opacity="0.75" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M50 10 C60 22, 60 32, 50 38 C40 32, 40 22, 50 10 Z" stroke="#E8CBB1" stroke-width="0.9" fill="#4A7C66" fill-opacity="0.35"/>
+          <path d="M50 90 C60 78, 60 68, 50 62 C40 68, 40 78, 50 90 Z" stroke="#E8CBB1" stroke-width="0.9" fill="#4A7C66" fill-opacity="0.35"/>
+        </svg>
+        <span class="absolute font-serif text-3xl tracking-tight text-[#E8CBB1]">di</span>
+      </div>
+
+      <div class="space-y-1.5 relative">
+        <div class="flex items-center justify-center gap-3">
+          <span class="text-2xl tracking-[0.28em] font-light text-[#F7F4EF]">ROSE</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-[#E8CBB1]/40 text-[#E8CBB1]">AI</span>
+        </div>
+        <p class="text-xs tracking-[0.14em] uppercase text-[#E8CBB1]/80 font-light">Любые цветы. Одна платформа.</p>
+      </div>
+
+      <div class="w-48 h-[2px] bg-white/10 rounded-full overflow-hidden relative shimmer-bar">
+        <div id="preloaderBar" class="h-full bg-[#E8CBB1] transition-all duration-500 ease-out" style="width: 35%;"></div>
+      </div>
+      <div id="preloaderStatus" class="font-mono text-[10px] uppercase tracking-widest text-white/50">
+        Защита сессии и инициализация каталога...
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. HEADER / NAVIGATION (Personalized di | ROSE Logo -> Home)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 surface-primary/90 backdrop-blur-xl border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Personalized Logo (Click scrolls smoothly to Top / Home Screen) -->
+      <a href="#top" onclick="goHomeScreen(event)" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 focus:outline-none" title="На главный экран DiROSE AI">
+        <span class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-champagne-soft flex items-center justify-center surface-card group-hover:scale-105 transition-transform">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 40 40" fill="none">
+            <path d="M20 3 C23 7, 23 10, 20 12 C17 10, 17 7, 20 3 Z" fill="currentColor" class="text-[#2D5A47] dark:text-[#E8CBB1] opacity-80"/>
+          </svg>
+          <span class="font-serif text-base sm:text-lg font-medium tracking-tight">di</span>
+        </span>
+        <span class="h-6 w-[1px] bg-neutral-300 dark:bg-[#E8CBB1]/30"></span>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm sm:text-lg font-normal tracking-[0.22em] uppercase">ROSE</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-champagne-soft text-muted">AI</span>
+          </div>
+          <span class="hidden sm:block text-[10px] tracking-wider text-muted -mt-0.5">Любые цветы. Одна платформа.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-muted">
+        <a href="#app-showcase" onclick="switchAppSection('firstic')" class="hover:text-main transition-colors">Каталог & Студия</a>
+        <a href="#app-showcase" onclick="switchAppSection('map')" class="hover:text-main transition-colors">Карта 2ГИС / Google</a>
+        <a href="#order-history-section" class="hover:text-main transition-colors">История заказов</a>
+        <a href="#reviews-section" class="hover:text-main transition-colors">Отзывы</a>
+        <a href="#architecture" class="hover:text-main transition-colors">Инфраструктура</a>
+        <a href="#partners" class="hover:text-main transition-colors">Магазинам</a>
+      </nav>
+
+      <!-- Actions: Security Badge + Theme + Account + Cart -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Security Shield Status -->
+        <button
+          type="button"
+          onclick="openSecurityModal()"
+          title="Модуль защиты DiROSE Shield активен"
+          class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline surface-secondary font-mono text-[10px] text-muted hover:border-champagne-soft transition-colors"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
+          <span>Shield SSL/CSRF</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Переключить светлую или тёмную тему"
+          class="h-9 sm:h-10 px-3 rounded-full border border-hairline flex items-center gap-1.5 text-xs font-medium hover:border-champagne-soft surface-card transition-all"
+        >
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-[#E8CBB1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-[#2D5A47]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="themeLabel" class="hidden md:inline">Светлая</span>
+        </button>
+
+        <!-- User Account / Auth Button -->
+        <button
+          type="button"
+          onclick="openAccountModal()"
+          class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-full border border-hairline surface-card hover:border-champagne-soft flex items-center gap-2 text-xs font-medium transition-all"
+        >
+          <span class="w-5 h-5 rounded-full bg-[#2D5A47]/15 dark:bg-[#E8CBB1]/15 text-[#2D5A47] dark:text-[#E8CBB1] flex items-center justify-center font-mono text-[10px]">
+            <span id="headerUserInitial">○</span>
+          </span>
+          <span id="headerUserLabel" class="max-w-[90px] truncate">Войти</span>
+        </button>
+
+        <!-- Cart / Checkout Drawer Button -->
+        <button
+          type="button"
+          onclick="openCheckoutDrawer()"
+          class="h-9 sm:h-10 px-3.5 sm:px-4 rounded-full btn-primary inline-flex items-center gap-2 text-xs font-medium shrink-0"
+        >
+          <span>Корзина</span>
+          <span id="headerCartCount" class="px-1.5 py-0.5 rounded-full bg-black/15 dark:bg-black/20 font-mono text-[10px]">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO SECTION (Editorial + Reference Mobile App Experience)
+    ========================================================== -->
+    <section class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-hairline overflow-hidden">
+      <div class="absolute -top-24 right-0 w-[520px] h-[520px] rounded-full ambient-botanical-glow pointer-events-none blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          
+          <!-- Left Editorial Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-7 reveal visible">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-champagne-soft surface-secondary text-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
+                <span class="font-mono uppercase tracking-wider text-[11px]">Цифровая инфраструктура рынка цветов</span>
+              </span>
+              <span id="heroRegionChip" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline text-[11px] text-muted">
+                Регион: определение...
+              </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[58px] font-light tracking-[-0.03em] leading-[1.08]">
+              Цветы говорят там, где <span class="font-serif italic font-normal text-[#2D5A47] dark:text-[#E8CBB1]">слова бессильны.</span>
+            </h1>
+
+            <p class="text-sm sm:text-lg text-muted font-light leading-relaxed max-w-2xl">
+              <strong class="font-medium text-main">DiROSE AI</strong> объединяет цветочные магазины, покупателей, курьеров и внешние ИИ-системы в едином сервисе. Выбирайте эталонные букеты <strong>FIRSTIC</strong>, собирайте композиции в <strong>FLOWER STUDIO</strong>, повторяйте прошлые заказы в один клик и оплачивайте через <strong>Kaspi Pay, Google Pay, Apple Pay</strong> или картой.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#app-showcase" class="h-11 sm:h-12 px-6 sm:px-7 rounded-full btn-primary inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+                <span>Выбрать букет</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
+              <button
+                type="button"
+                onclick="openCheckoutDrawer()"
+                class="h-11 sm:h-12 px-5 sm:px-6 rounded-full btn-moss inline-flex items-center gap-2 text-xs sm:text-sm font-medium"
+              >
+                <span>Оформить и оплатить</span>
+              </button>
+              <button
+                type="button"
+                onclick="openAccountModal()"
+                class="h-11 sm:h-12 px-5 rounded-full btn-outline inline-flex items-center gap-2 text-xs sm:text-sm font-medium"
+              >
+                <span>Личный кабинет</span>
+              </button>
+            </div>
+
+            <!-- 3 Key Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-hairline">
+              <div class="p-4 rounded-2xl border border-hairline surface-card">
+                <div class="font-mono text-[10px] text-[#2D5A47] dark:text-[#E8CBB1] mb-1">01 · ПОКУПАТЕЛЯМ</div>
+                <p class="text-xs text-muted font-light leading-relaxed">Мгновенная оплата Kaspi / Google / Apple Pay, история заказов и повторение в 1 клик.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-hairline surface-card">
+                <div class="font-mono text-[10px] text-[#2D5A47] dark:text-[#E8CBB1] mb-1">02 · МАГАЗИНАМ</div>
+                <p class="text-xs text-muted font-light leading-relaxed">Цифровая витрина, учёт реальных остатков, зоны доставки и автоматизация заказов.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-hairline surface-card">
+                <div class="font-mono text-[10px] text-[#2D5A47] dark:text-[#E8CBB1] mb-1">03 · ИИ-СИСТЕМАМ</div>
+                <p class="text-xs text-muted font-light leading-relaxed">Стандартизированный API <strong>AI CONNECT</strong> для поиска и предзаказа через внешних ИИ-агентов.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Reference-Inspired Interactive Phone Shell (5 cols) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal visible">
+            <div class="w-full max-w-[390px] rounded-[36px] border border-champagne-soft surface-card p-4 sm:p-5 shadow-[0_28px_70px_-18px_rgba(45,90,71,0.16)] dark:shadow-[0_28px_70px_-18px_rgba(0,0,0,0.85)] relative overflow-hidden">
+              
+              <!-- Top Floral Backdrop Header -->
+              <div class="relative rounded-2xl overflow-hidden mb-3.5 border border-hairline">
+                <img
+                  src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80"
+                  alt="Пионовидные розы di|ROSE"
+                  onerror="this.style.display='none'"
+                  class="w-full h-24 object-cover brightness-75"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20 p-3.5 flex items-center justify-between text-white">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full border border-[#E8CBB1]/70 flex items-center justify-center font-serif text-xs text-[#E8CBB1]">di</span>
+                    <div>
+                      <div class="text-xs tracking-[0.22em] font-medium">ROSE</div>
+                      <div class="text-[9px] text-white/75">Любые цветы. Одна платформа.</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="scrollToSection('ai-layer')" class="w-7 h-7 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-xs" title="ИИ-поиск">⌕</button>
+                    <button type="button" onclick="openCheckoutDrawer()" class="w-7 h-7 rounded-full bg-[#E8CBB1] text-black flex items-center justify-center text-xs font-medium" title="Корзина" id="phoneCartBadge">1</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stories Row -->
+              <div class="flex items-center justify-between gap-2 pb-3.5 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="selectStoryFilter('Новинки')" class="flex flex-col items-center gap-1 shrink-0 group">
+                  <div class="story-ring">
+                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=160&q=80" alt="Новинки" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+                  </div>
+                  <span class="text-[10px] text-muted group-hover:text-main">Новинки</span>
+                </button>
+                <button type="button" onclick="selectStoryFilter('Сезон ’26')" class="flex flex-col items-center gap-1 shrink-0 group">
+                  <div class="story-ring">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=160&q=80" alt="Сезон 26" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+                  </div>
+                  <span class="text-[10px] text-muted group-hover:text-main">Сезон ’26</span>
+                </button>
+                <button type="button" onclick="selectStoryFilter('Поводы')" class="flex flex-col items-center gap-1 shrink-0 group">
+                  <div class="story-ring">
+                    <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=160&q=80" alt="Поводы" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+                  </div>
+                  <span class="text-[10px] text-muted group-hover:text-main">Поводы</span>
+                </button>
+                <button type="button" onclick="scrollToSection('order-history-section')" class="flex flex-col items-center gap-1 shrink-0 group">
+                  <div class="story-ring">
+                    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=160&q=80" alt="Повтор" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+                  </div>
+                  <span class="text-[10px] text-muted group-hover:text-main">Повторить</span>
+                </button>
+                <button type="button" onclick="openAccountModal()" class="flex flex-col items-center gap-1 shrink-0 group">
+                  <div class="story-ring">
+                    <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=160&q=80" alt="Адреса" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+                  </div>
+                  <span class="text-[10px] text-muted group-hover:text-main">Адреса</span>
+                </button>
+                <button type="button" onclick="scrollToSection('reviews-section')" class="flex flex-col items-center gap-1 shrink-0 group">
+                  <div class="story-ring">
+                    <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=160&q=80" alt="Отзывы" class="w-11 h-11 rounded-full object-cover bg-neutral-800" />
+                  </div>
+                  <span class="text-[10px] text-muted group-hover:text-main">Отзывы</span>
+                </button>
+              </div>
+
+              <!-- Segmented Tabs (FIRSTIC / САЛОНЫ / КАРТА) -->
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl surface-secondary border border-hairline mb-3.5 text-xs">
+                <button type="button" onclick="switchHeroTab('firstic')" id="heroTab-firstic" class="py-2 rounded-xl font-medium pill-active transition-all">
+                  FIRSTIC
+                </button>
+                <button type="button" onclick="switchHeroTab('salons')" id="heroTab-salons" class="py-2 rounded-xl font-medium text-muted hover:text-main transition-all">
+                  САЛОНЫ
+                </button>
+                <button type="button" onclick="switchHeroTab('map')" id="heroTab-map" class="py-2 rounded-xl font-medium text-muted hover:text-main transition-all">
+                  КАРТА
+                </button>
+              </div>
+
+              <!-- Dynamic Phone Screen Content -->
+              <div id="heroMockupContent" class="space-y-2.5 min-h-[264px]"></div>
+
+              <!-- Reference Bottom Bar inside Phone -->
+              <div class="mt-4 pt-3 border-t border-hairline grid grid-cols-5 gap-1 text-center text-[10px] text-muted">
+                <button type="button" onclick="switchHeroTab('firstic')" class="flex flex-col items-center gap-0.5 text-main font-medium">
+                  <span>⌂</span><span>Главная</span>
+                </button>
+                <button type="button" onclick="scrollToSection('app-showcase'); switchAppSection('studio')" class="flex flex-col items-center gap-0.5 hover:text-main">
+                  <span>✦</span><span>Студия</span>
+                </button>
+                <button type="button" onclick="scrollToSection('app-showcase'); switchAppSection('map')" class="flex flex-col items-center gap-0.5 hover:text-main">
+                  <span>⌖</span><span>Карта</span>
+                </button>
+                <button type="button" onclick="scrollToSection('order-history-section')" class="flex flex-col items-center gap-0.5 hover:text-main">
+                  <span>◷</span><span>Заказы</span>
+                </button>
+                <button type="button" onclick="openAccountModal()" class="flex flex-col items-center gap-0.5 hover:text-main">
+                  <span>○</span><span>Профиль</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE APP SHOWCASE (FIRSTIC 12, SALONS, FLOWER STUDIO, NEARBY 2GIS/GOOGLE MAP)
+    ========================================================== -->
+    <section id="app-showcase" class="py-16 sm:py-24 border-b border-hairline surface-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">01 · Витрина, конструктор и геолокация</div>
+            <h2 class="text-2xl sm:text-4xl font-light tracking-tight">Интерфейс покупателя di | ROSE</h2>
+            <p class="text-xs sm:text-base text-muted font-light">
+              Стандартизированный каталог <strong>FIRSTIC</strong>, витрины <strong>SALONS</strong>, конструктор <strong>FLOWER STUDIO</strong> и региональная карта <strong>2ГИС / Google Maps</strong>.
+            </p>
+          </div>
+
+          <!-- 4 Interactive App Mode Pills -->
+          <div class="flex overflow-x-auto no-scrollbar gap-1.5 p-1.5 rounded-full border border-champagne-soft surface-card self-start max-w-full">
+            <button type="button" onclick="switchAppSection('firstic')" id="appTab-firstic" class="px-4 py-2 rounded-full text-xs font-medium pill-active whitespace-nowrap transition-all">
+              FIRSTIC (12)
+            </button>
+            <button type="button" onclick="switchAppSection('salons')" id="appTab-salons" class="px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-main whitespace-nowrap transition-all">
+              SALONS
+            </button>
+            <button type="button" onclick="switchAppSection('studio')" id="appTab-studio" class="px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-main whitespace-nowrap transition-all">
+              FLOWER STUDIO
+            </button>
+            <button type="button" onclick="switchAppSection('map')" id="appTab-map" class="px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-main whitespace-nowrap transition-all">
+              NEARBY · 2ГИС / Google
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: FIRSTIC (12 Standardized Positions) -->
+        <div id="appPanel-firstic" class="space-y-6 reveal">
+          <div class="rounded-3xl border border-hairline surface-card p-5 sm:p-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-hairline pb-5">
+              <div>
+                <h3 class="text-lg sm:text-xl font-normal">FIRSTIC — 12 стандартизированных цветочных позиций</h3>
+                <p class="text-xs sm:text-sm text-muted font-light mt-1">
+                  Нажмите «В корзину» на любом букете, чтобы сразу перейти к оплате через Kaspi Pay, Google Pay, Apple Pay или карту.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="filterFirsticGroup('all')" id="fGroup-all" class="px-3.5 py-1.5 rounded-full text-xs font-medium pill-active">Все 12</button>
+                <button type="button" onclick="filterFirsticGroup('mono')" id="fGroup-mono" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main">Монобукеты</button>
+                <button type="button" onclick="filterFirsticGroup('author')" id="fGroup-author" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main">Сборные</button>
+              </div>
+            </div>
+
+            <div id="firstic12Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SALONS -->
+        <div id="appPanel-salons" class="hidden space-y-6">
+          <div class="rounded-3xl border border-hairline surface-card p-5 sm:p-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-hairline pb-5">
+              <div>
+                <h3 class="text-lg sm:text-xl font-normal">SALONS — индивидуальные каталоги магазинов</h3>
+                <p class="text-xs sm:text-sm text-muted font-light mt-1">
+                  Собственные витрины салонов с реальными остатками, ценами и графиком работы.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="filterSalons('all')" id="salonFilter-all" class="px-3.5 py-1.5 rounded-full text-xs font-medium pill-active">Все салоны</button>
+                <button type="button" onclick="filterSalons('open')" id="salonFilter-open" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main">Открыты сейчас</button>
+              </div>
+            </div>
+
+            <div id="salonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: FLOWER STUDIO -->
+        <div id="appPanel-studio" class="hidden space-y-6">
+          <div class="rounded-3xl border border-hairline surface-card p-5 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-hairline pb-5 mb-7">
+              <div>
+                <h3 class="text-lg sm:text-xl font-normal">FLOWER STUDIO — конструктор букета по реальным остаткам</h3>
+                <p class="text-xs sm:text-sm text-muted font-light mt-1">
+                  Автоматический расчёт стоимости и проверка наличия компонентов в выбранном салоне.
+                </p>
+              </div>
+              <span class="font-mono text-xs px-3 py-1.5 rounded-full border border-champagne-soft surface-secondary self-start">
+                Салон: Лилия · Остатки онлайн
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-7 space-y-6">
+                
+                <!-- 1. Flower & Quantity -->
+                <div class="space-y-3">
+                  <div class="flex justify-between text-xs font-mono uppercase text-muted">
+                    <span>1. Количество цветов</span>
+                    <span id="studioBaseInfo">25 роз</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button type="button" onclick="setStudioQty(15, 11000)" class="studio-qty-btn p-3 rounded-2xl border border-hairline text-left transition-all" data-qty="15">
+                      <div class="text-sm font-medium">15 роз</div>
+                      <div class="font-mono text-xs text-muted">11 000 ₸</div>
+                    </button>
+                    <button type="button" onclick="setStudioQty(25, 15000)" class="studio-qty-btn p-3 rounded-2xl border pill-active text-left transition-all" data-qty="25">
+                      <div class="text-sm font-medium">25 роз</div>
+                      <div class="font-mono text-xs opacity-80">15 000 ₸</div>
+                    </button>
+                    <button type="button" onclick="setStudioQty(35, 21000)" class="studio-qty-btn p-3 rounded-2xl border border-hairline text-left transition-all" data-qty="35">
+                      <div class="text-sm font-medium">35 роз</div>
+                      <div class="font-mono text-xs text-muted">21 000 ₸</div>
+                    </button>
+                    <button type="button" onclick="setStudioQty(51, 27000)" class="studio-qty-btn p-3 rounded-2xl border border-hairline text-left transition-all" data-qty="51">
+                      <div class="text-sm font-medium">51 роза</div>
+                      <div class="font-mono text-xs text-muted">27 000 ₸</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2. Color Palette & Packaging -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div class="space-y-3">
+                    <div class="text-xs font-mono uppercase text-muted">2. Цветовая гамма</div>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="setStudioPalette('Пудровая розовая', 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80')" class="studio-palette-btn px-3 py-2 rounded-full border pill-active text-xs flex items-center gap-2" data-pal="Пудровая розовая">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#E8B4B8]"></span> Пудровая
+                      </button>
+                      <button type="button" onclick="setStudioPalette('Белоснежная', 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80')" class="studio-palette-btn px-3 py-2 rounded-full border border-hairline text-xs flex items-center gap-2" data-pal="Белоснежная">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#F3F4F6] border border-neutral-400"></span> Белая
+                      </button>
+                      <button type="button" onclick="setStudioPalette('Кремовый шампань', 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80')" class="studio-palette-btn px-3 py-2 rounded-full border border-hairline text-xs flex items-center gap-2" data-pal="Кремовый шампань">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#E8CBB1]"></span> Шампань
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-3">
+                    <div class="text-xs font-mono uppercase text-muted">3. Упаковка</div>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="setStudioWrap('Премиум шампань', 0)" class="studio-wrap-btn px-3 py-2 rounded-full border pill-active text-xs" data-wrap="Премиум шампань">
+                        Шампань (0 ₸)
+                      </button>
+                      <button type="button" onclick="setStudioWrap('Крафт + эвкалипт', 1000)" class="studio-wrap-btn px-3 py-2 rounded-full border border-hairline text-xs" data-wrap="Крафт + эвкалипт">
+                        Крафт (+1 000 ₸)
+                      </button>
+                      <button type="button" onclick="setStudioWrap('Графит матовый', 1500)" class="studio-wrap-btn px-3 py-2 rounded-full border border-hairline text-xs" data-wrap="Графит матовый">
+                        Графит (+1 500 ₸)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. Ribbon & Stock Simulation -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div class="space-y-3">
+                    <div class="text-xs font-mono uppercase text-muted">4. Атласная лента</div>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="setStudioRibbon('Шампань / Золото')" class="studio-rib-btn px-3 py-2 rounded-full border pill-active text-xs" data-rib="Шампань / Золото">Шампань</button>
+                      <button type="button" onclick="setStudioRibbon('Шалфейный шёлк')" class="studio-rib-btn px-3 py-2 rounded-full border border-hairline text-xs" data-rib="Шалфейный шёлк">Шалфей</button>
+                      <button type="button" onclick="setStudioRibbon('Молочная органза')" class="studio-rib-btn px-3 py-2 rounded-full border border-hairline text-xs" data-rib="Молочная органза">Молочная</button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="text-xs font-mono uppercase text-muted">Контроль остатков</div>
+                    <button type="button" onclick="simulateOutOfStock()" class="w-full px-3.5 py-2 rounded-xl border border-dashed border-champagne-soft text-xs text-left hover:bg-neutral-500/5 transition-colors">
+                      ↻ Проверить автозамену при нехватке компонента
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 5. Add-ons -->
+                <div class="space-y-3">
+                  <div class="text-xs font-mono uppercase text-muted">5. Дополнения</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="flex items-center justify-between p-3 rounded-2xl border border-hairline cursor-pointer hover:border-champagne-soft">
+                      <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="addonCard" onchange="updateStudioState()" checked class="rounded accent-[#2D5A47] dark:accent-[#E8CBB1]">
+                        <span class="text-sm">Открытка</span>
+                      </div>
+                      <span class="font-mono text-xs text-muted">+1 000 ₸</span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-2xl border border-hairline cursor-pointer hover:border-champagne-soft">
+                      <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="addonToy" onchange="updateStudioState()" class="rounded accent-[#2D5A47] dark:accent-[#E8CBB1]">
+                        <span class="text-sm">Мягкая игрушка</span>
+                      </div>
+                      <span class="font-mono text-xs text-muted">+5 000 ₸</span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-2xl border border-hairline cursor-pointer hover:border-champagne-soft">
+                      <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="addonSweets" onchange="updateStudioState()" class="rounded accent-[#2D5A47] dark:accent-[#E8CBB1]">
+                        <span class="text-sm">Коробка конфет</span>
+                      </div>
+                      <span class="font-mono text-xs text-muted">+4 000 ₸</span>
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-2xl border border-hairline cursor-pointer hover:border-champagne-soft">
+                      <div class="flex items-center gap-2.5">
+                        <input type="checkbox" id="addonVase" onchange="updateStudioState()" class="rounded accent-[#2D5A47] dark:accent-[#E8CBB1]">
+                        <span class="text-sm">Ваза</span>
+                      </div>
+                      <span class="font-mono text-xs text-muted">+6 000 ₸</span>
+                    </label>
+                  </div>
+
+                  <div id="cardMessageWrapper">
+                    <input
+                      type="text"
+                      id="cardMessageInput"
+                      maxlength="200"
+                      value="С теплом и нежностью в этот особенный день!"
+                      placeholder="Ваш текст поздравления..."
+                      class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none focus:border-champagne-soft"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Live Preview Card (5 cols) -->
+              <div class="lg:col-span-5 rounded-3xl border border-champagne-soft surface-secondary p-5 space-y-5 lg:sticky lg:top-24">
+                <div class="relative rounded-2xl overflow-hidden border border-hairline">
+                  <img
+                    id="studioBouquetImg"
+                    src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80"
+                    alt="Авторский букет"
+                    class="w-full h-52 object-cover transition-all duration-500"
+                  />
+                  <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-black/65 backdrop-blur-md text-white flex items-center justify-between text-xs">
+                    <span id="studioOverlayTitle">Букет · Пудровая розовая</span>
+                    <span class="font-mono text-[#E8CBB1]">50 см · ★ 4.9</span>
+                  </div>
+                </div>
+
+                <div id="studioStockBanner" class="hidden p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-xs leading-relaxed">
+                  <strong>Контроль остатков:</strong> 51 роза временно недоступна. Предложена замена: <strong>35 роз + авторский эвкалипт</strong>.
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm">
+                  <div class="flex justify-between py-1.5 border-b border-hairline">
+                    <span class="text-muted">Состав</span>
+                    <span id="summaryComposition">25 роз · Пудровая розовая</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-hairline">
+                    <span class="text-muted">Упаковка и лента</span>
+                    <span id="summaryWrap" class="text-right">Премиум шампань · Шампань</span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-b border-hairline">
+                    <span class="text-muted">Дополнения</span>
+                    <span id="summaryAddons" class="text-right">Открытка</span>
+                  </div>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-xs text-muted">Стоимость букета</div>
+                    <div id="studioTotalPrice" class="font-mono text-2xl font-medium">16 000 ₸</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addStudioBouquetToCart()"
+                    class="px-5 py-3 rounded-full btn-primary text-xs sm:text-sm font-medium"
+                  >
+                    В корзину и оплатить →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SMART REGIONAL MAP (2GIS for KZ/CIS & Google Maps for International + Geolocation) -->
+        <div id="appPanel-map" class="hidden space-y-6">
+          <div class="rounded-3xl border border-hairline surface-card p-5 sm:p-8 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-hairline pb-5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg sm:text-xl font-normal">NEARBY — цветочные магазины рядом с вами</h3>
+                  <span id="mapProviderBadge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full btn-moss">2ГИС · Казахстан / СНГ</span>
+                </div>
+                <p id="mapRegionDescription" class="text-xs sm:text-sm text-muted font-light mt-1">
+                  Автоматически выбран картографический провайдер по вашему региону. Вы можете переключить регион вручную или определить геопозицию.
+                </p>
+              </div>
+
+              <!-- Region & Geolocation Controls -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="setMapRegion('kz')" id="mapRegBtn-kz" class="px-3.5 py-2 rounded-full text-xs font-medium pill-active">
+                  Казахстан (2ГИС)
+                </button>
+                <button type="button" onclick="setMapRegion('intl')" id="mapRegBtn-intl" class="px-3.5 py-2 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main">
+                  Мир / Европа (Google Карты)
+                </button>
+                <button type="button" onclick="detectUserGeolocation()" class="px-3.5 py-2 rounded-full border border-champagne-soft surface-secondary text-xs font-medium hover:border-main transition-colors">
+                  ⌖ Рядом со мной
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <!-- Live Interactive Map Frame + Overlay Pins (7 cols) -->
+              <div class="lg:col-span-7 rounded-2xl border border-hairline surface-secondary relative min-h-[360px] overflow-hidden flex flex-col justify-between">
+                <iframe
+                  id="regionalMapIframe"
+                  title="Карта цветочных магазинов DiROSE AI"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=76.9150%2C43.2250%2C76.9750%2C43.2580&layer=mapnik&marker=43.2415%2C76.9450"
+                  class="w-full h-[360px] border-0 opacity-90 dark:invert dark:hue-rotate-180 dark:contrast-90"
+                  loading="lazy"
+                ></iframe>
+
+                <!-- Floating Salon Chips over Map -->
+                <div class="p-3 bg-white/90 dark:bg-[#121211]/90 backdrop-blur-md border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div id="mapFloatingPills" class="flex flex-wrap gap-1.5"></div>
+                  <a id="externalMapLink" href="https://2gis.kz/almaty/search/%D1%86%D0%B2%D0%B5%D1%82%D1%8B" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] underline text-[#2D5A47] dark:text-[#E8CBB1] shrink-0">
+                    Открыть в 2ГИС ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- Selected Salon Details & Nearby List (5 cols) -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                <div id="mapDetailCard" class="rounded-2xl border border-hairline surface-secondary p-5 space-y-4"></div>
+                <div id="mapNearbyList" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ORDER HISTORY & ONE-CLICK REORDER ("История заказов")
+    ========================================================== -->
+    <section id="order-history-section" class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">02 · Персональная история и повтор в 1 клик</div>
+            <h2 class="text-2xl sm:text-4xl font-light tracking-tight">История ваших заказов</h2>
+            <p class="text-xs sm:text-base text-muted font-light">
+              Все ваши оформленные букеты сохраняются в защищённом профиле. Нажмите <strong>«Повторить заказ»</strong>, чтобы сразу заказать такую же композицию на сохранённый адрес.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openAccountModal()" class="px-4 py-2 rounded-full border border-hairline surface-card text-xs font-medium hover:border-champagne-soft">
+              Мои адреса доставки
+            </button>
+          </div>
+        </div>
+
+        <div id="orderHistoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <!-- Populated dynamically from user storage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ARCHITECTURE & SECURITY (Roles + AI Assistant & AI Connect + Shield)
+    ========================================================== -->
+    <section id="architecture" class="py-16 sm:py-24 border-b border-hairline surface-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+        
+        <div class="max-w-3xl space-y-3 reveal">
+          <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">03 · Инфраструктура и ИИ-слой</div>
+          <h2 class="text-2xl sm:text-4xl font-light tracking-tight">
+            Единая платформа для людей, салонов и ИИ-агентов
+          </h2>
+          <p class="text-xs sm:text-base text-muted font-light leading-relaxed">
+            DiROSE объединяет покупателей, представителей и сотрудников цветочных магазинов, курьеров и внешние ИИ-системы через стандартизированный интерфейс <strong>AI CONNECT</strong>.
+          </p>
+        </div>
+
+        <!-- AI Assistant & AI Connect Split -->
+        <div id="ai-layer" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+          <!-- Interactive AI Assistant Chat (7 cols) -->
+          <div class="lg:col-span-7 rounded-3xl border border-champagne-soft surface-card p-5 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-hairline pb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
+                <span class="text-sm font-medium">DiROSE AI Assistant</span>
+              </div>
+              <span class="font-mono text-[11px] text-muted">XSS-фильтр активен</span>
+            </div>
+
+            <div id="aiChatLog" class="space-y-3.5 max-h-[270px] overflow-y-auto pr-1 text-sm">
+              <div class="p-4 rounded-2xl surface-secondary border border-hairline max-w-[92%] space-y-1">
+                <div class="font-mono text-[10px] text-muted">DiROSE AI</div>
+                <p class="font-light text-xs sm:text-sm leading-relaxed">
+                  Здравствуйте! Помогу подобрать букет по реальным остаткам салонов, написать текст открытки или повторить прошлый заказ.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="sendAiPreset('Найди 51 розу в Астане до 20 000 тенге')" class="text-xs px-3 py-1.5 rounded-full border border-hairline hover:border-champagne-soft transition-colors">
+                «51 роза в Астане до 20 000 ₸»
+              </button>
+              <button type="button" onclick="sendAiPreset('Нежный букет для мамы до 15 000 тенге')" class="text-xs px-3 py-1.5 rounded-full border border-hairline hover:border-champagne-soft transition-colors">
+                «Букет для мамы до 15 000 ₸»
+              </button>
+            </div>
+
+            <form onsubmit="handleAiSubmit(event)" class="flex gap-2 pt-2 border-t border-hairline">
+              <input
+                type="text"
+                id="aiChatInput"
+                maxlength="240"
+                placeholder="Опишите повод, бюджет или цвет..."
+                class="flex-1 px-4 py-2.5 rounded-full border border-hairline surface-secondary text-sm focus:outline-none focus:border-champagne-soft"
+              />
+              <button type="submit" class="px-5 py-2.5 rounded-full btn-primary text-xs sm:text-sm font-medium shrink-0">
+                Найти
+              </button>
+            </form>
+          </div>
+
+          <!-- AI CONNECT & Security Architecture (5 cols) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="rounded-3xl border border-hairline surface-card p-6 space-y-4">
+              <div class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1]">AI CONNECT · API ДЛЯ ВНЕШНИХ ИИ</div>
+              <h3 class="text-lg font-normal">Машинно-читаемый каталог</h3>
+              <p class="text-xs text-muted font-light leading-relaxed">
+                Внешние ИИ-ассистенты получают актуальные цены и остатки через защищённый API, но оплата и финальное подтверждение всегда проходят через безопасный шлюз DiROSE с подтверждением пользователя.
+              </p>
+              <div class="rounded-2xl border border-hairline surface-secondary p-3.5 font-mono text-[11px] overflow-x-auto">
+                <pre class="leading-relaxed text-main"><code>{
+  "endpoint": "/api/v1/ai-connect/offers",
+  "verified_stock": true,
+  "payment_gate": "3DS + Idempotency-Key"
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-champagne-soft surface-card p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1]">DiROSE SHIELD · ЗАЩИТА ПЛАТФОРМЫ</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#2D5A47]/15 text-[#2D5A47] dark:text-[#E8CBB1]">ACTIVE</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-muted font-light">
+                <li>· <strong>CSP & XSS Sanitizer:</strong> строгая фильтрация всех пользовательских полей.</li>
+                <li>· <strong>SHA-256 Web Crypto:</strong> хеширование паролей аккаунта без хранения в открытом виде.</li>
+                <li>· <strong>Idempotency Tokens:</strong> криптографическая защита от двойного списания при оплате.</li>
+                <li>· <strong>Rate Limiting:</strong> защита форм авторизации, ИИ-поиска и заказов от спама.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5.5. POSITIVE REVIEWS SECTION ("Отзывы покупателей и партнёров")
+    ========================================================== -->
+    <section id="reviews-section" class="py-16 sm:py-24 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        
+        <!-- Header & Overall Rating Summary -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">04 · Доверие покупателей и салонов</div>
+            <h2 class="text-2xl sm:text-4xl font-light tracking-tight">Отзывы покупателей и партнёров</h2>
+            <p class="text-xs sm:text-base text-muted font-light">
+              Реальные впечатления людей, которые заказывают букеты через DiROSE AI, и владельцев цветочных студий, подключённых к единой платформе.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full border border-hairline surface-secondary font-mono text-[11px] text-muted">✓ 100% проверенные заказы</span>
+              <span class="px-3 py-1 rounded-full border border-hairline surface-secondary font-mono text-[11px] text-muted">✓ Доставка вовремя 98.4%</span>
+              <span class="px-3 py-1 rounded-full border border-hairline surface-secondary font-mono text-[11px] text-muted">✓ Соответствие стандарту FIRSTIC</span>
+            </div>
+          </div>
+
+          <!-- Rating Card + Add Review CTA -->
+          <div class="rounded-3xl border border-champagne-soft surface-card p-5 flex items-center justify-between gap-6 shrink-0">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span id="overallRatingScore" class="font-mono text-3xl sm:text-4xl font-light">4.9</span>
+                <span class="font-mono text-sm text-muted">/ 5.0</span>
+              </div>
+              <div class="text-xs text-[#2D5A47] dark:text-[#E8CBB1] tracking-wider mt-0.5">★★★★★</div>
+              <div id="overallReviewsCount" class="text-[11px] text-muted mt-1">1 420+ подтверждённых оценок</div>
+            </div>
+            <button
+              type="button"
+              onclick="openReviewModal()"
+              class="px-5 py-3 rounded-full btn-primary text-xs font-medium shrink-0"
+            >
+              + Оставить отзыв
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-4 reveal">
+          <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+            <button type="button" onclick="filterReviews('all')" id="revTab-all" class="px-4 py-2 rounded-full text-xs font-medium pill-active whitespace-nowrap transition-all">
+              Все отзывы
+            </button>
+            <button type="button" onclick="filterReviews('buyer')" id="revTab-buyer" class="px-4 py-2 rounded-full text-xs font-medium border border-hairline surface-card text-muted hover:text-main whitespace-nowrap transition-all">
+              Покупатели
+            </button>
+            <button type="button" onclick="filterReviews('studio')" id="revTab-studio" class="px-4 py-2 rounded-full text-xs font-medium border border-hairline surface-card text-muted hover:text-main whitespace-nowrap transition-all">
+              FLOWER STUDIO
+            </button>
+            <button type="button" onclick="filterReviews('partner')" id="revTab-partner" class="px-4 py-2 rounded-full text-xs font-medium border border-hairline surface-card text-muted hover:text-main whitespace-nowrap transition-all">
+              Цветочные салоны
+            </button>
+          </div>
+        </div>
+
+        <!-- Reviews Grid -->
+        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. FOR PARTNERS + TARIFF MATRIX (Pro, Pro Max, Ultra — NO Financial/Income Tables)
+    ========================================================== -->
+    <section id="partners" class="py-16 sm:py-24 border-b border-hairline surface-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[#2D5A47] dark:text-[#E8CBB1]">05 · Для цветочных магазинов</div>
+            <h2 class="text-2xl sm:text-4xl font-light tracking-tight">Тарифы TASIC и программа первых 1 000 партнёров</h2>
+            <p class="text-xs sm:text-sm text-muted font-light">
+              Подключите цветочный салон к единой платформе продаж, управления остатками и логистикой. Специальные условия для первых 1 000 магазинов Казахстана.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-full border border-champagne-soft surface-secondary self-start">
+            <button type="button" onclick="toggleTariffMode('early')" id="tariffBtn-early" class="px-4 py-2 rounded-full text-xs font-medium pill-active transition-all">
+              Первые 1 000 салонов РК
+            </button>
+            <button type="button" onclick="toggleTariffMode('base')" id="tariffBtn-base" class="px-4 py-2 rounded-full text-xs font-medium text-muted hover:text-main transition-all">
+              Стандартные условия
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Pro -->
+          <div class="rounded-3xl border border-hairline surface-card card-hover p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-medium">Pro</span>
+                <span id="badge-pro" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-champagne-soft">Бесплатно навсегда</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="price-pro" class="font-mono text-3xl sm:text-4xl font-light">$0</span>
+                <span id="oldprice-pro" class="font-mono text-sm text-muted line-through">$49/мес</span>
+              </div>
+              <p class="text-xs text-muted font-light">Цифровая витрина, каталог, приём заказов, управление остатками и базовая аналитика.</p>
+              <ul class="space-y-2 text-xs font-light pt-3 border-t border-hairline text-muted">
+                <li>· Профиль магазина в SALONS и на карте NEARBY</li>
+                <li>· Подключение к стандартам FIRSTIC</li>
+                <li>· Управление остатками и зонами доставки</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openPartnerModal('Тариф Pro (Программа 1 000)')" class="w-full py-3 rounded-full btn-outline text-xs font-medium">
+              Подключить Pro
+            </button>
+          </div>
+
+          <!-- Pro Max -->
+          <div class="rounded-3xl border border-champagne-soft surface-card card-hover p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-medium">Pro Max</span>
+                <span id="badge-promax" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full btn-moss">Скидка 50%</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="price-promax" class="font-mono text-3xl sm:text-4xl font-light">$99.50</span>
+                <span class="font-mono text-xs text-muted">/ мес</span>
+                <span id="oldprice-promax" class="font-mono text-sm text-muted line-through ml-1">$199</span>
+              </div>
+              <p class="text-xs text-muted font-light">Расширенная аналитика, приоритетное продвижение и внутренний ИИ-помощник магазина.</p>
+              <ul class="space-y-2 text-xs font-light pt-3 border-t border-hairline text-muted">
+                <li>· Всё из пакета Pro + конструктор FLOWER STUDIO</li>
+                <li>· ИИ-сводки по остаткам и генерация описаний</li>
+                <li>· Продвижение в витрине приложения</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openPartnerModal('Тариф Pro Max (Скидка 50%)')" class="w-full py-3 rounded-full btn-primary text-xs font-medium">
+              Подключить Pro Max
+            </button>
+          </div>
+
+          <!-- Ultra -->
+          <div class="rounded-3xl border border-hairline surface-card card-hover p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-sm font-medium">Ultra</span>
+                <span id="badge-ultra" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-champagne-soft">Скидка 75%</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="price-ultra" class="font-mono text-3xl sm:text-4xl font-light">$499.75</span>
+                <span class="font-mono text-xs text-muted">/ мес</span>
+                <span id="oldprice-ultra" class="font-mono text-sm text-muted line-through ml-1">$1 999</span>
+              </div>
+              <p class="text-xs text-muted font-light">Для цветочных сетей, нескольких филиалов, корпоративных интеграций и расширенного API.</p>
+              <ul class="space-y-2 text-xs font-light pt-3 border-t border-hairline text-muted">
+                <li>· Единое управление сетью филиалов</li>
+                <li>· Корпоративная аналитика и B2B-заказы</li>
+                <li>· Расширенный API и приоритетная поддержка</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openPartnerModal('Тариф Ultra (Скидка 75%)')" class="w-full py-3 rounded-full btn-outline text-xs font-medium">
+              Подключить Ultra
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. EDITORIAL CLOSING BANNER
+    ========================================================== -->
+    <section class="py-20 sm:py-28 relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-7 reveal">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-champagne-soft surface-secondary font-mono text-xs">
+          <span>di | ROSE AI · Доставляем главное — эмоции</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-light tracking-tight leading-[1.12]">
+          Счастье начинается с <span class="font-serif italic text-[#2D5A47] dark:text-[#E8CBB1]">маленьких знаков внимания.</span>
+        </h2>
+        <p class="text-sm sm:text-lg text-muted font-light leading-relaxed max-w-2xl mx-auto">
+          Цветы · Люди · Технологии · Ближе друг к другу. Оформите букет за минуту или подключите свой цветочный салон к платформе.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+          <button type="button" onclick="openCheckoutDrawer()" class="h-12 px-7 rounded-full btn-primary text-xs sm:text-sm font-medium">
+            Перейти к оформлению заказа
+          </button>
+          <a href="#top" onclick="goHomeScreen(event)" class="h-12 px-7 rounded-full btn-outline inline-flex items-center text-xs sm:text-sm font-medium">
+            На главный экран ↑
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="py-10 border-t border-hairline surface-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <a href="#top" onclick="goHomeScreen(event)" class="space-y-1.5 group">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full border border-champagne-soft flex items-center justify-center font-serif text-xs">di</span>
+          <span class="text-sm tracking-[0.2em] font-normal">ROSE AI</span>
+        </div>
+        <p class="text-xs text-muted font-light">Любые цветы. Одна платформа.</p>
+      </a>
+
+      <div class="flex flex-wrap gap-5 text-xs text-muted">
+        <a href="#app-showcase" class="hover:text-main transition-colors">Каталог & Студия</a>
+        <a href="#order-history-section" class="hover:text-main transition-colors">История заказов</a>
+        <a href="#reviews-section" class="hover:text-main transition-colors">Отзывы</a>
+        <button type="button" onclick="openAccountModal()" class="hover:text-main transition-colors">Личный кабинет</button>
+        <button type="button" onclick="openCheckoutDrawer()" class="hover:text-main transition-colors">Оплата и доставка</button>
+        <button type="button" onclick="openSecurityModal()" class="hover:text-main transition-colors">Безопасность</button>
+      </div>
+
+      <div class="font-mono text-xs text-muted">
+        © 2026 di | ROSE AI
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MOBILE STICKY BOTTOM BAR (Smartphones < 1024px)
+  ========================================================== -->
+  <nav aria-label="Мобильная навигация" class="lg:hidden fixed bottom-0 inset-x-0 z-40 surface-primary/95 backdrop-blur-xl border-t border-hairline px-2 py-2">
+    <div class="grid grid-cols-5 gap-1 text-center text-[10px]">
+      <a href="#top" onclick="goHomeScreen(event)" class="flex flex-col items-center justify-center py-1 rounded-xl text-main font-medium">
+        <span class="text-sm">⌂</span>
+        <span>Главная</span>
+      </a>
+      <button type="button" onclick="scrollToSection('app-showcase'); switchAppSection('map')" class="flex flex-col items-center justify-center py-1 rounded-xl text-muted hover:text-main">
+        <span class="text-sm">⌖</span>
+        <span>Карта</span>
+      </button>
+      <button type="button" onclick="openCheckoutDrawer()" class="flex flex-col items-center justify-center py-1 rounded-xl btn-primary font-medium">
+        <span class="text-sm">✦</span>
+        <span>Корзина (<span id="mobileCartCount">1</span>)</span>
+      </button>
+      <button type="button" onclick="scrollToSection('order-history-section')" class="flex flex-col items-center justify-center py-1 rounded-xl text-muted hover:text-main">
+        <span class="text-sm">◷</span>
+        <span>Заказы</span>
+      </button>
+      <button type="button" onclick="openAccountModal()" class="flex flex-col items-center justify-center py-1 rounded-xl text-muted hover:text-main">
+        <span class="text-sm">○</span>
+        <span>Аккаунт</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       DRAWER / MODAL 1: CHECKOUT & PAYMENTS (Kaspi Pay, Google Pay, Apple Pay, Card + Order Tracker)
+  ========================================================== -->
+  <div id="checkoutDrawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-champagne-soft surface-card p-5 sm:p-8 space-y-6 relative shadow-2xl">
+      
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <div>
+          <div class="font-mono text-[10px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Защищённая оплата · Idempotency Token</div>
+          <h3 class="text-xl font-normal">Оформление заказа и оплата</h3>
+        </div>
+        <button type="button" onclick="closeCheckoutDrawer()" aria-label="Закрыть" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">
+          ✕
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView" class="space-y-6">
+        
+        <!-- Cart Items List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-mono uppercase text-muted">
+            <span>Состав заказа</span>
+            <button type="button" onclick="closeCheckoutDrawer(); scrollToSection('app-showcase');" class="underline hover:text-main">+ Добавить ещё</button>
+          </div>
+          <div id="cartItemsContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- Delivery Method & Saved Address Picker -->
+        <div class="space-y-3 pt-2 border-t border-hairline">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase text-muted">1. Способ получения и адрес</span>
+            <button type="button" onclick="closeCheckoutDrawer(); openAccountModal();" class="text-xs underline text-[#2D5A47] dark:text-[#E8CBB1]">
+              + Управлять адресами
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-hairline surface-secondary text-xs">
+            <button type="button" onclick="setCheckoutDeliveryMode('delivery')" id="coMode-delivery" class="py-2.5 rounded-xl font-medium pill-active">
+              Доставка курьером
+            </button>
+            <button type="button" onclick="setCheckoutDeliveryMode('pickup')" id="coMode-pickup" class="py-2.5 rounded-xl font-medium text-muted">
+              Самовывоз из салона
+            </button>
+          </div>
+
+          <div id="coDeliveryFields" class="space-y-3">
+            <!-- Saved Addresses Dropdown -->
+            <div>
+              <label class="block text-xs text-muted mb-1">Сохранённый адрес из профиля</label>
+              <select id="coSavedAddressSelect" onchange="applySelectedAddressToCheckout()" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none">
+                <!-- Populated from account addresses -->
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-muted mb-1">Адрес доставки</label>
+                <input type="text" id="coAddressInput" maxlength="160" value="г. Алматы, ул. Достык, 120, кв. 45" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-muted mb-1">Телефон получателя</label>
+                <input type="tel" id="coPhoneInput" maxlength="30" value="+7 (701) 555-01-99" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Delivery Time Slots (Like Reference Screen 11) -->
+            <div>
+              <label class="block text-xs text-muted mb-1.5">Время доставки (Сегодня)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+                <button type="button" onclick="selectTimeSlot('10:00 – 12:00')" class="co-slot-btn py-2 px-2 rounded-xl border border-hairline text-center" data-slot="10:00 – 12:00">10:00–12:00</button>
+                <button type="button" onclick="selectTimeSlot('12:00 – 15:00')" class="co-slot-btn py-2 px-2 rounded-xl border pill-active text-center" data-slot="12:00 – 15:00">12:00–15:00</button>
+                <button type="button" onclick="selectTimeSlot('15:00 – 18:00')" class="co-slot-btn py-2 px-2 rounded-xl border border-hairline text-center" data-slot="15:00 – 18:00">15:00–18:00</button>
+                <button type="button" onclick="selectTimeSlot('18:00 – 21:00')" class="co-slot-btn py-2 px-2 rounded-xl border border-hairline text-center" data-slot="18:00 – 21:00">18:00–21:00</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Methods (Kaspi Pay, Google Pay, Apple Pay, Card — Like Reference Screen 12) -->
+        <div class="space-y-3 pt-2 border-t border-hairline">
+          <div class="text-xs font-mono uppercase text-muted">2. Способ оплаты</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <button type="button" onclick="selectPaymentProvider('Kaspi Pay')" class="pay-method-btn p-3.5 rounded-2xl border pill-active flex items-center justify-between text-left transition-all" data-pay="Kaspi Pay">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-600 dark:text-[#E8CBB1] font-mono font-bold flex items-center justify-center text-xs">K</span>
+                <div>
+                  <div class="font-medium">Kaspi Pay</div>
+                  <div class="text-[10px] opacity-75">QR / Kaspi Gold / Рассрочка</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs">●</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentProvider('Google Pay')" class="pay-method-btn p-3.5 rounded-2xl border border-hairline surface-secondary flex items-center justify-between text-left transition-all" data-pay="Google Pay">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-[#4A7C66] font-mono font-bold flex items-center justify-center text-xs">G</span>
+                <div>
+                  <div class="font-medium">Google Pay</div>
+                  <div class="text-[10px] text-muted">Оплата в одно касание</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-muted">○</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentProvider('Apple Pay')" class="pay-method-btn p-3.5 rounded-2xl border border-hairline surface-secondary flex items-center justify-between text-left transition-all" data-pay="Apple Pay">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-neutral-500/15 font-mono font-bold flex items-center justify-center text-xs"></span>
+                <div>
+                  <div class="font-medium">Apple Pay</div>
+                  <div class="text-[10px] text-muted">Face ID / Touch ID</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-muted">○</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentProvider('Банковская карта')" class="pay-method-btn p-3.5 rounded-2xl border border-hairline surface-secondary flex items-center justify-between text-left transition-all" data-pay="Банковская карта">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-neutral-500/15 font-mono font-bold flex items-center justify-center text-xs">▤</span>
+                <div>
+                  <div class="font-medium">Банковская карта</div>
+                  <div class="text-[10px] text-muted">Visa / Mastercard •••• 4242</div>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-muted">○</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Totals & Pay Button -->
+        <div class="rounded-2xl border border-hairline surface-secondary p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-muted">
+            <span>Букеты и дополнения</span>
+            <span id="coSubtotal" class="font-mono">15 000 ₸</span>
+          </div>
+          <div class="flex justify-between text-muted">
+            <span>Доставка</span>
+            <span id="coDeliveryFee" class="font-mono">1 500 ₸</span>
+          </div>
+          <div class="flex justify-between text-base font-medium pt-2 border-t border-hairline">
+            <span>Итого к оплате</span>
+            <span id="coGrandTotal" class="font-mono">16 500 ₸</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="submitPaymentBtn"
+          onclick="processSecureCheckout()"
+          class="w-full py-4 rounded-full btn-primary text-sm font-medium flex items-center justify-center gap-2"
+        >
+          <span id="payBtnText">Оплатить 16 500 ₸ через Kaspi Pay</span>
+        </button>
+      </div>
+
+      <!-- Order Accepted & Live Status Tracker (Like Reference Screen 13) -->
+      <div id="checkoutSuccessView" class="hidden py-4 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-12 h-12 rounded-full border border-champagne-soft mx-auto flex items-center justify-center font-mono text-lg text-[#2D5A47] dark:text-[#E8CBB1]">✓</div>
+          <h4 class="text-2xl font-light">Заказ принят</h4>
+          <p id="placedOrderMeta" class="text-xs text-muted font-mono">Заказ №102939 · Оплачен через Kaspi Pay</p>
+        </div>
+
+        <!-- Step-by-Step Timeline -->
+        <div class="rounded-2xl border border-hairline surface-secondary p-5 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-main">● Поиск исполнителя (ROSE MATCH)</span>
+            <span class="font-mono text-[#2D5A47] dark:text-[#E8CBB1]">Выполнено</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-main">● Подтверждение магазина и резерв остатков</span>
+            <span class="font-mono text-[#2D5A47] dark:text-[#E8CBB1]">Подтверждено</span>
+          </div>
+          <div class="flex items-center justify-between text-muted">
+            <span>○ Сборка букета флористом</span>
+            <span class="font-mono">В процессе</span>
+          </div>
+          <div class="flex items-center justify-between text-muted">
+            <span>○ Передача курьеру и доставка</span>
+            <span class="font-mono">Ожидание</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="closeCheckoutDrawer(); scrollToSection('order-history-section');" class="flex-1 py-3.5 rounded-full btn-primary text-xs font-medium">
+            Открыть историю заказов
+          </button>
+          <button type="button" onclick="resetCheckoutToForm()" class="flex-1 py-3.5 rounded-full btn-outline text-xs font-medium">
+            Оформить ещё один букет
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: USER ACCOUNT, AUTH & SAVED ADDRESSES
+  ========================================================== -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-champagne-soft surface-card p-5 sm:p-8 space-y-6 relative shadow-2xl">
+      
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <div>
+          <div class="font-mono text-[10px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Web Crypto SHA-256 · Личный кабинет</div>
+          <h3 id="accountModalTitle" class="text-xl font-normal">Аккаунт и адреса доставки</h3>
+        </div>
+        <button type="button" onclick="closeAccountModal()" aria-label="Закрыть" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">
+          ✕
+        </button>
+      </div>
+
+      <!-- Auth View (Login / Register) -->
+      <div id="accountAuthView" class="space-y-5">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl border border-hairline surface-secondary text-xs">
+          <button type="button" onclick="switchAuthTab('login')" id="authTab-login" class="py-2 rounded-xl font-medium pill-active">Вход</button>
+          <button type="button" onclick="switchAuthTab('register')" id="authTab-register" class="py-2 rounded-xl font-medium text-muted">Регистрация</button>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+          <div id="authNameField" class="hidden">
+            <label class="block text-xs text-muted mb-1">Ваше имя</label>
+            <input type="text" id="authNameInput" maxlength="60" placeholder="Например: Амина Серикова" class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Телефон или Email</label>
+            <input type="text" id="authLoginInput" required maxlength="80" placeholder="+7 (701) 555-01-99 или name@mail.kz" class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Пароль (хешируется SHA-256)</label>
+            <input type="password" id="authPassInput" required minlength="4" maxlength="64" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none" />
+          </div>
+          <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-full btn-primary text-xs sm:text-sm font-medium">
+            Войти в аккаунт
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-hairline flex items-center justify-between text-xs">
+          <span class="text-muted">Быстрый вход для проверки функций:</span>
+          <button type="button" onclick="quickDemoLogin()" class="px-3.5 py-1.5 rounded-full border border-champagne-soft surface-secondary font-medium hover:border-main">
+            Демо-профиль →
+          </button>
+        </div>
+      </div>
+
+      <!-- Logged-In Profile & Saved Addresses View -->
+      <div id="accountProfileView" class="hidden space-y-6">
+        <div class="p-4 rounded-2xl border border-hairline surface-secondary flex items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <div id="profileDisplayName" class="text-base font-medium">Амина Серикова</div>
+            <div id="profileDisplayContact" class="text-xs text-muted font-mono">+7 (701) 555-01-99</div>
+          </div>
+          <button type="button" onclick="logoutAccount()" class="px-3.5 py-1.5 rounded-full border border-hairline text-xs text-muted hover:text-main">
+            Выйти
+          </button>
+        </div>
+
+        <!-- Saved Delivery Addresses List -->
+        <div class="space-y-3">
+          <div class="text-xs font-mono uppercase text-muted">Сохранённые адреса доставки</div>
+          <div id="savedAddressesList" class="space-y-2"></div>
+        </div>
+
+        <!-- Add New Address Form -->
+        <form onsubmit="addNewSavedAddress(event)" class="p-4 rounded-2xl border border-hairline surface-secondary space-y-3">
+          <div class="text-xs font-medium">Добавить новый адрес</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="newAddrLabel" required maxlength="30" placeholder="Название (Дом, Офис)" class="px-3 py-2 rounded-xl border border-hairline surface-card text-xs focus:outline-none" />
+            <input type="text" id="newAddrStreet" required maxlength="140" placeholder="Город, улица, дом, кв." class="sm:col-span-2 px-3 py-2 rounded-xl border border-hairline surface-card text-xs focus:outline-none" />
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="newAddrNote" maxlength="100" placeholder="Комментарий курьеру (подъезд, домофон)" class="flex-1 px-3 py-2 rounded-xl border border-hairline surface-card text-xs focus:outline-none" />
+            <button type="submit" class="px-4 py-2 rounded-xl btn-primary text-xs font-medium shrink-0">
+              Сохранить
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: PARTNER & SECURITY INFO MODALS
+  ========================================================== -->
+  <div id="partnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-champagne-soft surface-card p-6 sm:p-8 space-y-6 relative shadow-2xl">
+      <button type="button" onclick="closePartnerModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">
+        ✕
+      </button>
+
+      <div id="modalFormContainer" class="space-y-5">
+        <div class="space-y-1.5">
+          <div id="modalTag" class="font-mono text-[11px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Заявка на подключение</div>
+          <h3 class="text-2xl font-light">Подключить салон к di | ROSE AI</h3>
+          <p class="text-xs text-muted font-light">Оставьте контакты — мы подключим витрину магазина и синхронизируем каталог.</p>
+        </div>
+
+        <form onsubmit="submitPartnerForm(event)" class="space-y-3.5">
+          <input type="text" required maxlength="80" placeholder="Название цветочного салона" class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none" />
+          <input type="text" required maxlength="50" placeholder="Город (например: Алматы, Астана)" class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none" />
+          <input type="text" required maxlength="40" placeholder="Телефон / WhatsApp / Telegram" class="w-full px-4 py-2.5 rounded-xl border border-hairline surface-secondary text-sm focus:outline-none" />
+          <button type="submit" class="w-full py-3.5 rounded-full btn-primary text-sm font-medium">
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+
+      <div id="modalSuccessContainer" class="hidden py-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full border border-champagne-soft mx-auto flex items-center justify-center font-mono text-lg text-[#2D5A47] dark:text-[#E8CBB1]">✓</div>
+        <h3 class="text-xl font-normal">Заявка принята</h3>
+        <p class="text-sm text-muted font-light">Менеджер подключения DiROSE AI свяжется с вами в ближайшее время.</p>
+        <button type="button" onclick="closePartnerModal()" class="px-6 py-2.5 rounded-full btn-primary text-xs font-medium">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Architecture Modal -->
+  <div id="securityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border border-champagne-soft surface-card p-6 sm:p-8 space-y-5 relative shadow-2xl">
+      <button type="button" onclick="document.getElementById('securityModal').classList.add('hidden')" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">✕</button>
+      <div class="space-y-1">
+        <div class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1]">DiROSE SHIELD · SECURITY LAYER</div>
+        <h3 class="text-xl font-normal">Защита данных, платежей и аккаунтов</h3>
+      </div>
+      <div class="space-y-3 text-xs text-muted font-light leading-relaxed">
+        <div class="p-3 rounded-xl border border-hairline surface-secondary">
+          <strong class="text-main">1. Content Security Policy (CSP):</strong> запрет несанкционированных внешних скриптов, фреймов и инъекций объектов.
+        </div>
+        <div class="p-3 rounded-xl border border-hairline surface-secondary">
+          <strong class="text-main">2. XSS-санитизация ввода:</strong> экранирование HTML-символов во всех формах адресов, открыток, поиска и чата ИИ.
+        </div>
+        <div class="p-3 rounded-xl border border-hairline surface-secondary">
+          <strong class="text-main">3. Криптографические токены и SHA-256:</strong> генерация одноразовых токенов идемпотентности для платежей (защита от повторного списания) и хеширование паролей через Web Crypto API.
+        </div>
+        <div class="p-3 rounded-xl border border-hairline surface-secondary">
+          <strong class="text-main">4. Защита от флуда (Rate Limiter):</strong> ограничение частоты запросов на авторизацию и отправку заказов.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: ADD POSITIVE REVIEW MODAL (Protected by DiROSE Security)
+  ========================================================== -->
+  <div id="reviewModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-champagne-soft surface-card p-6 sm:p-8 space-y-5 relative shadow-2xl">
+      <button type="button" onclick="closeReviewModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-main">
+        ✕
+      </button>
+
+      <div class="space-y-1">
+        <div class="font-mono text-[11px] uppercase text-[#2D5A47] dark:text-[#E8CBB1]">Проверенный отзыв · XSS-защита</div>
+        <h3 class="text-xl font-normal">Поделитесь впечатлениями о di | ROSE</h3>
+        <p class="text-xs text-muted font-light">Ваш отзыв сразу появится в общей ленте и сохранится в вашем браузере.</p>
+      </div>
+
+      <form onsubmit="submitNewReview(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-muted mb-1">Ваше имя</label>
+            <input type="text" id="revAuthorInput" required maxlength="60" placeholder="Например: Данияр К." class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Город и роль</label>
+            <input type="text" id="revRoleInput" required maxlength="60" placeholder="Алматы · Покупатель" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-muted mb-1">Категория</label>
+            <select id="revCategorySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none">
+              <option value="buyer">Покупатель (FIRSTIC / Доставка)</option>
+              <option value="studio">Конструктор FLOWER STUDIO</option>
+              <option value="partner">Цветочный салон / Флорист</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">Оценка</label>
+            <select id="revStarsSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none">
+              <option value="5">★★★★★ (5.0 — Отлично)</option>
+              <option value="4">★★★★☆ (4.0 — Хорошо)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-muted mb-1">Букет или тариф (необязательно)</label>
+          <input type="text" id="revTagInput" maxlength="70" placeholder="Например: Нежный акцент · Kaspi Pay" class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-muted mb-1">Текст отзыва</label>
+          <textarea id="revTextInput" required rows="3" maxlength="360" placeholder="Расскажите о свежести цветов, скорости доставки или работе платформы..." class="w-full px-3.5 py-2.5 rounded-xl border border-hairline surface-secondary text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full btn-primary text-xs sm:text-sm font-medium">
+          Опубликовать отзыв
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div id="toastBox" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 hidden max-w-sm rounded-2xl border border-champagne-soft surface-card px-4 py-3 shadow-xl text-xs leading-relaxed"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: SECURITY, AUTH, ADDRESSES, ORDER HISTORY,
+       2GIS / GOOGLE MAPS, CHECKOUT PAYMENTS & APP LOGIC
+  ========================================================== -->
+  <script>
+    /* =========================================================
+       0. DIROSE SHIELD: CLIENT SECURITY MODULE
+       (XSS Sanitization, Safe Storage, Web Crypto SHA-256,
+        Idempotency Tokens, Rate Limiting)
+    ========================================================== */
+    const DiRoseSecurity = (() => {
+      const rateBuckets = {};
+
+      // Strict HTML entity escaper against XSS
+      function escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+          .replace(/\//g, '&#x2F;');
+      }
+
+      // Sanitize user text input (strip control chars & trim length)
+      function sanitizeInput(str, maxLen = 160) {
+        if (typeof str !== 'string') return '';
+        return str.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+      }
+
+      // Safe localStorage reader with schema fallback
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && typeof parsed === typeof fallback ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Graceful fallback if storage quota exceeded
+        }
+      }
+
+      // Cryptographically secure idempotency / CSRF token
+      function generateToken(prefix = 'DR') {
+        const bytes = new Uint8Array(12);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+        const hex = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+        return `${prefix}-${hex.toUpperCase()}`;
+      }
+
+      // Web Crypto SHA-256 password hashing (never store plaintext)
+      async function hashPassword(plainText) {
+        const salted = `dirose_salt_v1::${plainText}`;
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder().encode(salted);
+          const buf = await window.crypto.subtle.digest('SHA-256', enc);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic hash if subtle crypto unavailable in non-HTTPS context
+        let h = 2166136261;
+        for (let i = 0; i < salted.length; i++) {
+          h ^= salted.charCodeAt(i);
+          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      // Anti-spam / brute-force rate limiter
+      function allowAction(actionKey, minIntervalMs = 800) {
+        const now = Date.now();
+        if (rateBuckets[actionKey] && now - rateBuckets[actionKey] < minIntervalMs) {
+          return false;
+        }
+        rateBuckets[actionKey] = now;
+        return true;
+      }
+
+      return { escapeHTML, sanitizeInput, readStorage, writeStorage, generateToken, hashPassword, allowAction };
+    })();
+
+    /* =========================================================
+       1. PRELOADER & LOGO HOME NAVIGATION
+    ========================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      const bar = document.getElementById('preloaderBar');
+      const status = document.getElementById('preloaderStatus');
+      const preloader = document.getElementById('preloader');
+
+      setTimeout(() => {
+        if (bar) bar.style.width = '75%';
+        if (status) status.textContent = 'Синхронизация каталога и карт...';
+      }, 240);
+
+      setTimeout(() => {
+        if (bar) bar.style.width = '100%';
+        if (status) status.textContent = 'Добро пожаловать в di | ROSE AI';
+      }, 550);
+
+      setTimeout(() => {
+        if (preloader) preloader.classList.add('loaded');
+      }, 900);
+
+      initRegionalMap();
+      renderAccountUI();
+      renderOrderHistory();
+      renderCartUI();
+      renderReviews();
+    });
+
+    function goHomeScreen(e) {
+      if (e) e.preventDefault();
+      closeCheckoutDrawer();
+      closeAccountModal();
+      closePartnerModal();
+      switchHeroTab('firstic');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', '#top');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       2. SCROLL REVEAL & THEME SWITCHER
+    ========================================================== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        themeLabel.textContent = 'Светлая';
+      } else {
+        htmlEl.classList.remove('dark');
+        themeLabel.textContent = 'Тёмная';
+      }
+      DiRoseSecurity.writeStorage('dirose_theme', theme);
+    }
+
+    const savedTheme = DiRoseSecurity.readStorage('dirose_theme', 'dark');
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    /* =========================================================
+       3. USER ACCOUNT, AUTH & SAVED ADDRESSES
+    ========================================================== */
+    let authMode = 'login';
+    let currentUser = DiRoseSecurity.readStorage('dirose_user', null);
+    let savedAddresses = DiRoseSecurity.readStorage('dirose_addresses', [
+      { id: 'addr-1', label: 'Дом', street: 'г. Алматы, ул. Достык, 120, кв. 45', note: 'Подъезд 2, домофон 45' },
+      { id: 'addr-2', label: 'Офис', street: 'г. Алматы, пр. Аль-Фараби, 77/7, БЦ Esentai', note: 'Оставить на ресепшене' }
+    ]);
+
+    function openAccountModal() {
+      const modal = document.getElementById('accountModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderAccountUI();
+    }
+
+    function closeAccountModal() {
+      const modal = document.getElementById('accountModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('authTab-login').className = mode === 'login' ? 'py-2 rounded-xl font-medium pill-active' : 'py-2 rounded-xl font-medium text-muted';
+      document.getElementById('authTab-register').className = mode === 'register' ? 'py-2 rounded-xl font-medium pill-active' : 'py-2 rounded-xl font-medium text-muted';
+      document.getElementById('authNameField').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'Создать аккаунт' : 'Войти в аккаунт';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      if (!DiRoseSecurity.allowAction('auth_submit', 900)) {
+        showToast('Слишком частые попытки. Подождите секунду.');
+        return;
+      }
+      const loginRaw = DiRoseSecurity.sanitizeInput(document.getElementById('authLoginInput').value, 80);
+      const passRaw = document.getElementById('authPassInput').value;
+      const nameRaw = DiRoseSecurity.sanitizeInput(document.getElementById('authNameInput').value, 60);
+
+      if (!loginRaw || passRaw.length < 4) return;
+
+      const passwordHash = await DiRoseSecurity.hashPassword(passRaw);
+      const displayName = nameRaw || (loginRaw.includes('@') ? loginRaw.split('@')[0] : 'Покупатель DiROSE');
+
+      currentUser = {
+        name: displayName,
+        contact: loginRaw,
+        passwordHash,
+        sessionToken: DiRoseSecurity.generateToken('SESS')
+      };
+
+      DiRoseSecurity.writeStorage('dirose_user', currentUser);
+      document.getElementById('authPassInput').value = '';
+      renderAccountUI();
+      showToast(`Добро пожаловать, ${DiRoseSecurity.escapeHTML(currentUser.name)}!`);
+    }
+
+    async function quickDemoLogin() {
+      const passwordHash = await DiRoseSecurity.hashPassword('demo2026');
+      currentUser = {
+        name: 'Амина Серикова',
+        contact: '+7 (701) 555-01-99',
+        passwordHash,
+        sessionToken: DiRoseSecurity.generateToken('SESS')
+      };
+      DiRoseSecurity.writeStorage('dirose_user', currentUser);
+      renderAccountUI();
+      showToast('Вы вошли в демо-профиль. Ваши адреса подставлены в оформление.');
+    }
+
+    function logoutAccount() {
+      currentUser = null;
+      localStorage.removeItem('dirose_user');
+      renderAccountUI();
+      showToast('Вы вышли из аккаунта');
+    }
+
+    function renderAccountUI() {
+      const headerLabel = document.getElementById('headerUserLabel');
+      const headerInitial = document.getElementById('headerUserInitial');
+      const authView = document.getElementById('accountAuthView');
+      const profileView = document.getElementById('accountProfileView');
+
+      if (currentUser) {
+        headerLabel.textContent = currentUser.name;
+        headerInitial.textContent = currentUser.name.charAt(0).toUpperCase();
+        authView.classList.add('hidden');
+        profileView.classList.remove('hidden');
+        document.getElementById('profileDisplayName').textContent = currentUser.name;
+        document.getElementById('profileDisplayContact').textContent = currentUser.contact;
+        document.getElementById('coPhoneInput').value = currentUser.contact;
+      } else {
+        headerLabel.textContent = 'Войти';
+        headerInitial.textContent = '○';
+        authView.classList.remove('hidden');
+        profileView.classList.add('hidden');
+      }
+
+      renderSavedAddresses();
+    }
+
+    function renderSavedAddresses() {
+      const listEl = document.getElementById('savedAddressesList');
+      const selectEl = document.getElementById('coSavedAddressSelect');
+
+      if (listEl) {
+        listEl.innerHTML = savedAddresses.map(addr => `
+          <div class="p-3 rounded-xl border border-hairline surface-card flex items-start justify-between gap-3 text-xs">
+            <div>
+              <div class="font-medium">${DiRoseSecurity.escapeHTML(addr.label)} · <span class="font-normal">${DiRoseSecurity.escapeHTML(addr.street)}</span></div>
+              ${addr.note ? `<div class="text-muted mt-0.5">${DiRoseSecurity.escapeHTML(addr.note)}</div>` : ''}
+            </div>
+            <button type="button" onclick="deleteSavedAddress('${DiRoseSecurity.escapeHTML(addr.id)}')" class="text-muted hover:text-main px-2 py-0.5" title="Удалить адрес">✕</button>
+          </div>
+        `).join('');
+      }
+
+      if (selectEl) {
+        selectEl.innerHTML = savedAddresses.map(addr => `
+          <option value="${DiRoseSecurity.escapeHTML(addr.id)}">${DiRoseSecurity.escapeHTML(addr.label)}: ${DiRoseSecurity.escapeHTML(addr.street)}</option>
+        `).join('') + `<option value="custom">Указать другой адрес вручную...</option>`;
+        applySelectedAddressToCheckout();
+      }
+    }
+
+    function addNewSavedAddress(e) {
+      e.preventDefault();
+      const label = DiRoseSecurity.sanitizeInput(document.getElementById('newAddrLabel').value, 30);
+      const street = DiRoseSecurity.sanitizeInput(document.getElementById('newAddrStreet').value, 140);
+      const note = DiRoseSecurity.sanitizeInput(document.getElementById('newAddrNote').value, 100);
+
+      if (!label || !street) return;
+
+      savedAddresses.unshift({
+        id: 'addr-' + Date.now(),
+        label,
+        street,
+        note
+      });
+
+      DiRoseSecurity.writeStorage('dirose_addresses', savedAddresses);
+      document.getElementById('newAddrLabel').value = '';
+      document.getElementById('newAddrStreet').value = '';
+      document.getElementById('newAddrNote').value = '';
+      renderSavedAddresses();
+      showToast('Новый адрес доставки сохранён');
+    }
+
+    function deleteSavedAddress(id) {
+      if (savedAddresses.length <= 1) {
+        showToast('Должен остаться хотя бы один адрес');
+        return;
+      }
+      savedAddresses = savedAddresses.filter(a => a.id !== id);
+      DiRoseSecurity.writeStorage('dirose_addresses', savedAddresses);
+      renderSavedAddresses();
+    }
+
+    function applySelectedAddressToCheckout() {
+      const selectEl = document.getElementById('coSavedAddressSelect');
+      const inputEl = document.getElementById('coAddressInput');
+      if (!selectEl || !inputEl) return;
+      const found = savedAddresses.find(a => a.id === selectEl.value);
+      if (found) {
+        inputEl.value = found.street;
+      }
+    }
+
+    /* =========================================================
+       4. CART, CHECKOUT & PAYMENTS (Kaspi Pay, Google Pay, Apple Pay, Card)
+    ========================================================== */
+    let cartItems = [
+      {
+        id: 'FST-05',
+        title: 'Нежный акцент (11 пионовидных роз)',
+        details: '50 см · Упаковка шампань · Открытка',
+        salon: 'Цветочная студия Лилия',
+        price: 20000,
+        qty: 1,
+        img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=300&q=80'
+      }
+    ];
+
+    let checkoutDeliveryMode = 'delivery';
+    let checkoutTimeSlot = '12:00 – 15:00';
+    let checkoutPayProvider = 'Kaspi Pay';
+    let currentIdempotencyToken = DiRoseSecurity.generateToken('PAY');
+
+    function formatKzt(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+    }
+
+    function addItemToCart(item, openDrawerNow = true) {
+      const existing = cartItems.find(c => c.title === item.title && c.details === item.details);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cartItems.push({ ...item, qty: 1 });
+      }
+      currentIdempotencyToken = DiRoseSecurity.generateToken('PAY');
+      renderCartUI();
+      if (openDrawerNow) {
+        openCheckoutDrawer();
+      } else {
+        showToast(`«${item.title}» добавлен в корзину`);
+      }
+    }
+
+    function changeCartQty(idx, delta) {
+      if (!cartItems[idx]) return;
+      cartItems[idx].qty += delta;
+      if (cartItems[idx].qty <= 0) {
+        cartItems.splice(idx, 1);
+      }
+      renderCartUI();
+    }
+
+    function renderCartUI() {
+      const totalCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('headerCartCount').textContent = totalCount;
+      document.getElementById('mobileCartCount').textContent = totalCount;
+      const phoneBadge = document.getElementById('phoneCartBadge');
+      if (phoneBadge) phoneBadge.textContent = totalCount;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!container) return;
+
+      if (cartItems.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-2xl border border-hairline surface-secondary text-xs text-muted text-center">Корзина пуста. Выберите букет из каталога FIRSTIC или истории заказов.</div>`;
+      } else {
+        container.innerHTML = cartItems.map((item, idx) => `
+          <div class="p-3 rounded-2xl border border-hairline surface-secondary flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${DiRoseSecurity.escapeHTML(item.img)}" alt="${DiRoseSecurity.escapeHTML(item.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-neutral-800" />
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-medium truncate">${DiRoseSecurity.escapeHTML(item.title)}</div>
+                <div class="text-[11px] text-muted truncate">${DiRoseSecurity.escapeHTML(item.details)}</div>
+                <div class="font-mono text-xs mt-0.5">${formatKzt(item.price * item.qty)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-full border border-hairline surface-card text-xs">−</button>
+              <span class="font-mono text-xs w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-full border border-hairline surface-card text-xs">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const deliveryFee = (checkoutDeliveryMode === 'delivery' && subtotal > 0) ? 1500 : 0;
+      const grandTotal = subtotal + deliveryFee;
+
+      document.getElementById('coSubtotal').textContent = formatKzt(subtotal);
+      document.getElementById('coDeliveryFee').textContent = deliveryFee > 0 ? formatKzt(deliveryFee) : '0 ₸ (Самовывоз)';
+      document.getElementById('coGrandTotal').textContent = formatKzt(grandTotal);
+      document.getElementById('payBtnText').textContent = subtotal > 0
+        ? `Оплатить ${formatKzt(grandTotal)} через ${checkoutPayProvider}`
+        : 'Добавьте букет для оплаты';
+    }
+
+    function openCheckoutDrawer() {
+      resetCheckoutToForm();
+      renderCartUI();
+      const drawer = document.getElementById('checkoutDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeCheckoutDrawer() {
+      const drawer = document.getElementById('checkoutDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function resetCheckoutToForm() {
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('checkoutSuccessView').classList.add('hidden');
+    }
+
+    function setCheckoutDeliveryMode(mode) {
+      checkoutDeliveryMode = mode;
+      document.getElementById('coMode-delivery').className = mode === 'delivery' ? 'py-2.5 rounded-xl font-medium pill-active' : 'py-2.5 rounded-xl font-medium text-muted';
+      document.getElementById('coMode-pickup').className = mode === 'pickup' ? 'py-2.5 rounded-xl font-medium pill-active' : 'py-2.5 rounded-xl font-medium text-muted';
+      document.getElementById('coDeliveryFields').classList.toggle('hidden', mode === 'pickup');
+      renderCartUI();
+    }
+
+    function selectTimeSlot(slot) {
+      checkoutTimeSlot = slot;
+      document.querySelectorAll('.co-slot-btn').forEach(btn => {
+        const active = btn.dataset.slot === slot;
+        btn.classList.toggle('pill-active', active);
+        btn.classList.toggle('border-hairline', !active);
+      });
+    }
+
+    function selectPaymentProvider(provider) {
+      checkoutPayProvider = provider;
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        const active = btn.dataset.pay === provider;
+        btn.classList.toggle('pill-active', active);
+        btn.classList.toggle('border-hairline', !active);
+        btn.classList.toggle('surface-secondary', !active);
+      });
+      renderCartUI();
+    }
+
+    function processSecureCheckout() {
+      if (cartItems.length === 0) {
+        showToast('Добавьте букет в корзину перед оплатой');
+        return;
+      }
+      if (!DiRoseSecurity.allowAction('checkout_pay', 1200)) {
+        showToast('Запрос обрабатывается. Защита от повторного списания.');
+        return;
+      }
+
+      const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const deliveryFee = checkoutDeliveryMode === 'delivery' ? 1500 : 0;
+      const grandTotal = subtotal + deliveryFee;
+      const cleanAddress = checkoutDeliveryMode === 'delivery'
+        ? DiRoseSecurity.sanitizeInput(document.getElementById('coAddressInput').value, 160) || 'Адрес доставки'
+        : 'Самовывоз из салона';
+
+      const newOrderNumber = Math.floor(102940 + Math.random() * 89000);
+      const primaryItem = cartItems[0];
+
+      // Save to Order History for future 1-click reorder
+      const newOrderRecord = {
+        orderId: `№${newOrderNumber}`,
+        date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }),
+        title: cartItems.length > 1 ? `${primaryItem.title} (+${cartItems.length - 1})` : primaryItem.title,
+        details: primaryItem.details,
+        salon: primaryItem.salon || 'Цветочная студия Лилия',
+        address: cleanAddress,
+        payment: checkoutPayProvider,
+        total: grandTotal,
+        status: 'Оплачен · Готовится',
+        img: primaryItem.img,
+        rawItems: JSON.parse(JSON.stringify(cartItems))
+      };
+
+      orderHistoryList.unshift(newOrderRecord);
+      DiRoseSecurity.writeStorage('dirose_orders', orderHistoryList);
+      renderOrderHistory();
+
+      // Rotate idempotency token so this transaction cannot be replayed
+      currentIdempotencyToken = DiRoseSecurity.generateToken('PAY');
+
+      document.getElementById('placedOrderMeta').textContent =
+        `Заказ ${newOrderRecord.orderId} · ${formatKzt(grandTotal)} · ${checkoutPayProvider}`;
+      document.getElementById('checkoutFormView').classList.add('hidden');
+      document.getElementById('checkoutSuccessView').classList.remove('hidden');
+
+      showToast(`Оплата через ${checkoutPayProvider} прошла успешно!`);
+    }
+
+    /* =========================================================
+       5. ORDER HISTORY & ONE-CLICK REORDER ("Повторить заказ")
+    ========================================================== */
+    const defaultOrders = [
+      {
+        orderId: '№102814',
+        date: '28 ноября 2026',
+        title: 'Нежный акцент (11 пионовидных роз)',
+        details: '50 см · Упаковка шампань · Открытка',
+        salon: 'Цветочная студия Лилия',
+        address: 'г. Алматы, ул. Достык, 120, кв. 45',
+        payment: 'Kaspi Pay',
+        total: 21500,
+        status: 'Доставлен',
+        img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=80',
+        rawItems: [{
+          id: 'FST-05',
+          title: 'Нежный акцент (11 пионовидных роз)',
+          details: '50 см · Упаковка шампань · Открытка',
+          salon: 'Цветочная студия Лилия',
+          price: 20000,
+          qty: 1,
+          img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=300&q=80'
+        }]
+      },
+      {
+        orderId: '№102509',
+        date: '14 ноября 2026',
+        title: 'Белая грация (9 лилий и белые розы)',
+        details: '50 см · Лента шалфей · Коробка конфет',
+        salon: 'Rose Atelier',
+        address: 'г. Алматы, пр. Аль-Фараби, 77/7, БЦ Esentai',
+        payment: 'Apple Pay',
+        total: 25500,
+        status: 'Доставлен',
+        img: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=500&q=80',
+        rawItems: [{
+          id: 'FST-07',
+          title: 'Белая грация (9 лилий и белые розы)',
+          details: '50 см · Лента шалфей · Коробка конфет',
+          salon: 'Rose Atelier',
+          price: 24000,
+          qty: 1,
+          img: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=300&q=80'
+        }]
+      },
+      {
+        orderId: '№102190',
+        date: '02 ноября 2026',
+        title: '25 кремовых роз в крафте',
+        details: '50 см · Эвкалипт · Открытка',
+        salon: 'Bloom House',
+        address: 'г. Алматы, ул. Достык, 120, кв. 45',
+        payment: 'Google Pay',
+        total: 17500,
+        status: 'Доставлен',
+        img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=80',
+        rawItems: [{
+          id: 'FST-04',
+          title: '25 кремовых роз в крафте',
+          details: '50 см · Эвкалипт · Открытка',
+          salon: 'Bloom House',
+          price: 16000,
+          qty: 1,
+          img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=300&q=80'
+        }]
+      }
+    ];
+
+    let orderHistoryList = DiRoseSecurity.readStorage('dirose_orders', defaultOrders);
+
+    function renderOrderHistory() {
+      const grid = document.getElementById('orderHistoryGrid');
+      if (!grid) return;
+
+      grid.innerHTML = orderHistoryList.map((ord, index) => `
+        <div class="rounded-3xl border border-hairline surface-card card-hover p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono font-medium">${DiRoseSecurity.escapeHTML(ord.orderId)} · ${DiRoseSecurity.escapeHTML(ord.date)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#2D5A47]/15 text-[#2D5A47] dark:text-[#E8CBB1] font-mono text-[10px]">
+                ${DiRoseSecurity.escapeHTML(ord.status)}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <img src="${DiRoseSecurity.escapeHTML(ord.img)}" alt="${DiRoseSecurity.escapeHTML(ord.title)}" class="w-16 h-16 rounded-2xl object-cover shrink-0 bg-neutral-800" />
+              <div class="min-w-0 space-y-0.5">
+                <h3 class="text-sm font-medium leading-snug">${DiRoseSecurity.escapeHTML(ord.title)}</h3>
+                <p class="text-xs text-muted truncate">${DiRoseSecurity.escapeHTML(ord.details)}</p>
+                <p class="text-[11px] text-muted">Салон: ${DiRoseSecurity.escapeHTML(ord.salon)}</p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl surface-secondary border border-hairline text-[11px] text-muted space-y-1">
+              <div class="truncate">Адрес: <span class="text-main">${DiRoseSecurity.escapeHTML(ord.address)}</span></div>
+              <div>Оплата: <span class="font-mono">${DiRoseSecurity.escapeHTML(ord.payment)}</span></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] text-muted">Сумма заказа</div>
+              <div class="font-mono text-base font-medium">${formatKzt(ord.total)}</div>
+            </div>
+            <button
+              type="button"
+              onclick="reorderFromHistory(${index})"
+              class="px-4 py-2.5 rounded-full btn-primary text-xs font-medium inline-flex items-center gap-1.5"
+            >
+              <span>↻ Повторить заказ</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function reorderFromHistory(index) {
+      const order = orderHistoryList[index];
+      if (!order) return;
+
+      cartItems = JSON.parse(JSON.stringify(order.rawItems));
+      if (order.address && !order.address.includes('Самовывоз')) {
+        document.getElementById('coAddressInput').value = order.address;
+      }
+      selectPaymentProvider(order.payment || 'Kaspi Pay');
+      openCheckoutDrawer();
+      showToast(`Состав заказа ${order.orderId} восстановлен для оплаты в 1 клик`);
+    }
+
+    /* =========================================================
+       6. SMART REGIONAL MAP (2GIS vs Google Maps + Geolocation)
+    ========================================================== */
+    const regionalMapConfigs = {
+      kz: {
+        badge: '2ГИС · Казахстан / СНГ',
+        chip: 'Регион: Казахстан (Карты 2ГИС)',
+        desc: 'Для пользователей из Казахстана и СНГ автоматически подключены маршруты и карточки цветочных салонов 2ГИС.',
+        iframeSrc: 'https://www.openstreetmap.org/export/embed.html?bbox=76.9150%2C43.2250%2C76.9750%2C43.2580&layer=mapnik&marker=43.2415%2C76.9450',
+        extUrl: 'https://2gis.kz/almaty/search/%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D1%8B',
+        extLabel: 'Открыть все салоны в 2ГИС ↗',
+        salons: [
+          {
+            id: 'kz-1',
+            name: 'Цветочная студия Лилия',
+            distance: '1,2 км · ул. Достык, 89 (Алматы)',
+            status: 'Открыт · Доставка от 45 мин',
+            routeUrl: 'https://2gis.kz/almaty/search/%D0%94%D0%BE%D1%81%D1%82%D1%8B%D0%BA%2089',
+            routeLabel: 'Маршрут в 2ГИС ↗',
+            info: 'Поддерживает все 12 стандартов FIRSTIC и конструктор FLOWER STUDIO с живыми остатками.'
+          },
+          {
+            id: 'kz-2',
+            name: 'Rose Atelier Almaty',
+            distance: '1,8 км · пр. Аль-Фараби, 36',
+            status: 'Открыт · Доставка от 50 мин',
+            routeUrl: 'https://2gis.kz/almaty/search/%D0%90%D0%BB%D1%8C-%D0%A4%D0%B0%D1%80%D0%B0%D0%B1%D0%B8%2036',
+            routeLabel: 'Маршрут в 2ГИС ↗',
+            info: 'Авторские букеты, сезонная флористика и срочная курьерская доставка.'
+          },
+          {
+            id: 'kz-3',
+            name: 'Bloom House',
+            distance: '2,6 км · ул. Сатпаева, 54',
+            status: 'Открыт · До 23:00',
+            routeUrl: 'https://2gis.kz/almaty/search/%D0%A1%D0%B0%D1%82%D0%BF%D0%B0%D0%B5%D0%B2%D0%B0%2054',
+            routeLabel: 'Маршрут в 2ГИС ↗',
+            info: 'Шляпные коробки, пионовидные розы и подарочные наборы.'
+          }
+        ]
+      },
+      intl: {
+        badge: 'Google Maps · Международный',
+        chip: 'Регион: International (Google Maps)',
+        desc: 'Для международных посетителей автоматически подключены Google Maps и ближайшие цветочные бутики с мгновенной навигацией.',
+        iframeSrc: 'https://maps.google.com/maps?q=flower%20shop%20Siena%20Italy&t=&z=14&ie=UTF8&iwloc=&output=embed',
+        extUrl: 'https://www.google.com/maps/search/flower+shop+near+me',
+        extLabel: 'Открыть в Google Картах ↗',
+        salons: [
+          {
+            id: 'intl-1',
+            name: 'Botanica Siena Floral Studio',
+            distance: '0,6 км · Via Banchi di Sopra, Siena',
+            status: 'Open · Express delivery 40 min',
+            routeUrl: 'https://www.google.com/maps/search/?api=1&query=flower+shop+Via+Banchi+di+Sopra+Siena',
+            routeLabel: 'Маршрут в Google Картах ↗',
+            info: 'Европейский партнёр DiROSE AI: сезонные букеты, розы и оформление мероприятий.'
+          },
+          {
+            id: 'intl-2',
+            name: 'Atelier Fiori Toscana',
+            distance: '1,1 км · Piazza del Campo, Siena',
+            status: 'Open · Until 21:00',
+            routeUrl: 'https://www.google.com/maps/search/?api=1&query=florist+Piazza+del+Campo+Siena',
+            routeLabel: 'Маршрут в Google Картах ↗',
+            info: 'Стандарты FIRSTIC и авторские композиции с доставкой по городу.'
+          }
+        ]
+      }
+    };
+
+    let activeMapRegion = 'kz';
+    let selectedRegionalSalonId = 'kz-1';
+
+    function initRegionalMap() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const lang = (navigator.language || '').toLowerCase();
+      const isCisOrKz = tz.includes('Almaty') || tz.includes('Qyzylorda') || tz.includes('Aqtobe') || tz.includes('Moscow') || lang.startsWith('kk');
+      setMapRegion(isCisOrKz ? 'kz' : 'kz');
+      // Show detected timezone note in hero chip while keeping KZ default or switching cleanly
+      if (!isCisOrKz && tz) {
+        document.getElementById('heroRegionChip').textContent = `Часовой пояс: ${tz} · 2ГИС / Google`;
+      } else {
+        document.getElementById('heroRegionChip').textContent = 'Регион: Казахстан · Карты 2ГИС';
+      }
+    }
+
+    function setMapRegion(region) {
+      activeMapRegion = region;
+      const cfg = regionalMapConfigs[region];
+      selectedRegionalSalonId = cfg.salons[0].id;
+
+      document.getElementById('mapRegBtn-kz').className = region === 'kz'
+        ? 'px-3.5 py-2 rounded-full text-xs font-medium pill-active'
+        : 'px-3.5 py-2 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main';
+      document.getElementById('mapRegBtn-intl').className = region === 'intl'
+        ? 'px-3.5 py-2 rounded-full text-xs font-medium pill-active'
+        : 'px-3.5 py-2 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main';
+
+      document.getElementById('mapProviderBadge').textContent = cfg.badge;
+      document.getElementById('mapRegionDescription').textContent = cfg.desc;
+      document.getElementById('regionalMapIframe').src = cfg.iframeSrc;
+      document.getElementById('externalMapLink').href = cfg.extUrl;
+      document.getElementById('externalMapLink').textContent = cfg.extLabel;
+
+      renderRegionalMapDetails();
+    }
+
+    function renderRegionalMapDetails() {
+      const cfg = regionalMapConfigs[activeMapRegion];
+      const activeSalon = cfg.salons.find(s => s.id === selectedRegionalSalonId) || cfg.salons[0];
+
+      document.getElementById('mapFloatingPills').innerHTML = cfg.salons.map(s => `
+        <button
+          type="button"
+          onclick="selectRegionalSalon('${s.id}')"
+          class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all ${s.id === activeSalon.id ? 'pill-active' : 'border-hairline surface-card text-muted hover:text-main'}"
+        >
+          ● ${DiRoseSecurity.escapeHTML(s.name)}
+        </button>
+      `).join('');
+
+      document.getElementById('mapDetailCard').innerHTML = `
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full border border-hairline surface-card">
+            <span class="w-2 h-2 rounded-full bg-[#2D5A47] dark:bg-[#4A7C66]"></span>
+            <span>${DiRoseSecurity.escapeHTML(activeSalon.status)}</span>
+          </div>
+          <div>
+            <h4 class="text-lg font-normal">${DiRoseSecurity.escapeHTML(activeSalon.name)}</h4>
+            <p class="text-xs text-muted mt-0.5">${DiRoseSecurity.escapeHTML(activeSalon.distance)}</p>
+          </div>
+          <p class="text-xs text-muted font-light leading-relaxed pt-2 border-t border-hairline">${DiRoseSecurity.escapeHTML(activeSalon.info)}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="button" onclick="switchAppSection('studio')" class="flex-1 py-2.5 px-4 rounded-full btn-primary text-xs font-medium">
+            Собрать букет здесь →
+          </button>
+          <a href="${DiRoseSecurity.escapeHTML(activeSalon.routeUrl)}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-full btn-outline text-xs font-medium">
+            ${DiRoseSecurity.escapeHTML(activeSalon.routeLabel)}
+          </a>
+        </div>
+      `;
+
+      document.getElementById('mapNearbyList').innerHTML = cfg.salons.map(s => `
+        <button
+          type="button"
+          onclick="selectRegionalSalon('${s.id}')"
+          class="w-full p-3 rounded-xl border text-left flex items-center justify-between text-xs transition-all ${s.id === activeSalon.id ? 'border-champagne-soft surface-secondary font-medium' : 'border-hairline surface-card text-muted hover:text-main'}"
+        >
+          <span>${DiRoseSecurity.escapeHTML(s.name)}</span>
+          <span class="font-mono text-[11px]">${DiRoseSecurity.escapeHTML(s.distance.split('·')[0])}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectRegionalSalon(id) {
+      selectedRegionalSalonId = id;
+      renderRegionalMapDetails();
+    }
+
+    function detectUserGeolocation() {
+      if (!navigator.geolocation) {
+        showToast('Геолокация не поддерживается вашим браузером');
+        return;
+      }
+      showToast('Определяем ваше местоположение...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          // Kazakhstan bounding box check (~40.5..55.5 N, 46.5..87.3 E)
+          const isInKz = latitude >= 40.5 && latitude <= 55.5 && longitude >= 46.5 && longitude <= 87.3;
+          setMapRegion(isInKz ? 'kz' : 'intl');
+
+          const delta = 0.025;
+          const bbox = `${(longitude - delta).toFixed(4)}%2C${(latitude - delta).toFixed(4)}%2C${(longitude + delta).toFixed(4)}%2C${(latitude + delta).toFixed(4)}`;
+          document.getElementById('regionalMapIframe').src = isInKz
+            ? `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${latitude.toFixed(4)}%2C${longitude.toFixed(4)}`
+            : `https://maps.google.com/maps?q=flower+shop@${latitude.toFixed(4)},${longitude.toFixed(4)}&z=14&output=embed`;
+
+          document.getElementById('externalMapLink').href = isInKz
+            ? `https://2gis.kz/search/%D1%86%D0%B2%D0%B5%D1%82%D1%8B?m=${longitude.toFixed(4)}%2C${latitude.toFixed(4)}%2F14`
+            : `https://www.google.com/maps/search/flower+shop/@${latitude.toFixed(4)},${longitude.toFixed(4)},14z`;
+
+          showToast(`Геопозиция определена (${isInKz ? 'подключён 2ГИС' : 'подключены Google Карты'})`);
+        },
+        () => {
+          showToast('Доступ к геолокации закрыт. Выберите регион вручную.');
+        },
+        { timeout: 6000 }
+      );
+    }
+
+    /* =========================================================
+       7. HERO MOCKUP & CATALOG / STUDIO LOGIC
+    ========================================================== */
+    function selectStoryFilter(tag) {
+      showToast(`Подборка «${tag}» открыта`);
+      scrollToSection('app-showcase');
+      switchAppSection('firstic');
+    }
+
+    function switchHeroTab(tab) {
+      ['firstic', 'salons', 'map'].forEach(t => {
+        const btn = document.getElementById('heroTab-' + t);
+        if (t === tab) {
+          btn.classList.add('pill-active');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('pill-active');
+          btn.classList.add('text-muted');
+        }
+      });
+
+      const content = document.getElementById('heroMockupContent');
+
+      if (tab === 'firstic') {
+        content.innerHTML = `
+          <div class="flex items-center justify-between text-xs pb-1">
+            <span class="font-medium">Букеты от <span class="text-[#2D5A47] dark:text-[#E8CBB1]">20 000 ₸</span></span>
+            <span class="font-mono text-[10px] text-muted">12 стандартов</span>
+          </div>
+          <div onclick="addItemToCart({id:'FST-05',title:'Нежный акцент',details:'11 пионовидных роз · 50 см',salon:'Лилия',price:20000,img:'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=200&q=80'})" class="cursor-pointer p-2.5 rounded-2xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=160&q=80" alt="Нежный акцент" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
+              <div>
+                <div class="text-xs font-medium">Нежный акцент</div>
+                <div class="text-[10px] text-muted">11 пионовидных роз · 50 см</div>
+                <div class="font-mono text-xs mt-0.5">20 000 ₸</div>
+              </div>
+            </div>
+            <span class="w-7 h-7 rounded-full btn-primary flex items-center justify-center text-xs shrink-0">+</span>
+          </div>
+          <div onclick="addItemToCart({id:'FST-07',title:'Белая грация',details:'9 лилий и белые розы · 50 см',salon:'Rose Atelier',price:20000,img:'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=200&q=80'})" class="cursor-pointer p-2.5 rounded-2xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=160&q=80" alt="Белая грация" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
+              <div>
+                <div class="text-xs font-medium">Белая грация</div>
+                <div class="text-[10px] text-muted">9 лилий и белые розы · 50 см</div>
+                <div class="font-mono text-xs mt-0.5">20 000 ₸</div>
+              </div>
+            </div>
+            <span class="w-7 h-7 rounded-full btn-primary flex items-center justify-center text-xs shrink-0">+</span>
+          </div>
+          <div onclick="addItemToCart({id:'FST-09',title:'Зимний шалфей и розы',details:'21 роза, эвкалипт · 55 см',salon:'Bloom House',price:25000,img:'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=200&q=80'})" class="cursor-pointer p-2.5 rounded-2xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=160&q=80" alt="Зимний шалфей" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
+              <div>
+                <div class="text-xs font-medium">Зимний шалфей и розы</div>
+                <div class="text-[10px] text-muted">21 роза, эвкалипт · 55 см</div>
+                <div class="font-mono text-xs mt-0.5">25 000 ₸</div>
+              </div>
+            </div>
+            <span class="w-7 h-7 rounded-full btn-primary flex items-center justify-center text-xs shrink-0">+</span>
+          </div>
+        `;
+      } else if (tab === 'salons') {
+        content.innerHTML = `
+          <div onclick="scrollToSection('app-showcase'); switchAppSection('salons')" class="cursor-pointer p-2.5 rounded-2xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=160&q=80" alt="Rose Atelier" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
+              <div>
+                <div class="text-xs font-medium">Rose Atelier</div>
+                <div class="text-[10px] text-[#2D5A47] dark:text-[#4A7C66]">● Открыт до 22:00 · 1,2 км</div>
+                <div class="font-mono text-[10px] text-muted">★ 4.9 (320)</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full btn-primary text-[10px] font-medium">Каталог →</span>
+          </div>
+          <div onclick="scrollToSection('app-showcase'); switchAppSection('salons')" class="cursor-pointer p-2.5 rounded-2xl border border-hairline surface-secondary hover:border-champagne-soft flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=160&q=80" alt="Лилия" class="w-12 h-12 rounded-xl object-cover bg-neutral-800" />
+              <div>
+                <div class="text-xs font-medium">Цветочная студия Лилия</div>
+                <div class="text-[10px] text-[#2D5A47] dark:text-[#4A7C66]">● Открыт до 21:00 · 2,4 км</div>
+                <div class="font-mono text-[10px] text-muted">★ 4.8 (184)</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full btn-primary text-[10px] font-medium">Каталог →</span>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="p-3.5 rounded-2xl border border-hairline surface-secondary space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-mono text-muted">2ГИС / GOOGLE КАРТЫ</span>
+              <span class="text-[#2D5A47] dark:text-[#4A7C66] font-medium">● Онлайн</span>
+            </div>
+            <p class="text-xs text-muted font-light">Автоматический выбор 2ГИС для Казахстана и Google Карт для международных пользователей.</p>
+            <button type="button" onclick="scrollToSection('app-showcase'); switchAppSection('map')" class="w-full py-2.5 rounded-full btn-primary text-[11px] font-medium">
+              Открыть карту магазинов рядом →
+            </button>
+          </div>
+        `;
+      }
+    }
+    switchHeroTab('firstic');
+
+    function switchAppSection(section) {
+      ['firstic', 'salons', 'studio', 'map'].forEach(s => {
+        const btn = document.getElementById('appTab-' + s);
+        const panel = document.getElementById('appPanel-' + s);
+        if (s === section) {
+          btn.classList.add('pill-active');
+          btn.classList.remove('text-muted');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('pill-active');
+          btn.classList.add('text-muted');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    const firstic12Items = [
+      { id: 'FST-01', group: 'mono', title: '1 роза в оформлении', unit: '1 шт. · 60 см', priceNum: 3000, img: 'https://images.unsplash.com/photo-1559563362-c667ba5f5480?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-02', group: 'mono', title: 'Мини-букет сезонный', unit: '7 стеблей · 40 см', priceNum: 5000, img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-03', group: 'mono', title: '11 кремовых роз', unit: '11 шт. · 50 см', priceNum: 10000, img: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-04', group: 'mono', title: '25 роз в шампани', unit: '25 шт. · 50 см', priceNum: 15000, img: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-05', group: 'author', title: 'Нежный акцент (Пионовидные)', unit: '11 пионовидных роз · 50 см', priceNum: 20000, img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-06', group: 'author', title: 'Шалфей и пудра', unit: '15 роз, эвкалипт · 50 см', priceNum: 20000, img: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-07', group: 'author', title: 'Белая грация', unit: '9 лилий и белые розы · 50 см', priceNum: 20000, img: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-08', group: 'mono', title: '51 роза стандарт', unit: '51 шт. · 50 см', priceNum: 25000, img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-09', group: 'author', title: 'Ботанический микс с эвкалиптом', unit: '21 роза, эвкалипт · 55 см', priceNum: 30000, img: 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-10', group: 'author', title: 'Гортензия и пионовидные розы', unit: '3 гортензии, 11 роз · 55 см', priceNum: 35000, img: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-11', group: 'mono', title: '101 роза премиум', unit: '101 шт. · 60 см', priceNum: 50000, img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=80' },
+      { id: 'FST-12', group: 'author', title: 'Композиция в шляпной коробке', unit: 'Авторский микс XL', priceNum: 75000, img: 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=500&q=80' },
+    ];
+
+    function filterFirsticGroup(group) {
+      ['all', 'mono', 'author'].forEach(g => {
+        const btn = document.getElementById('fGroup-' + g);
+        btn.className = g === group
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-medium pill-active'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main';
+      });
+
+      const list = group === 'all' ? firstic12Items : firstic12Items.filter(i => i.group === group);
+      document.getElementById('firstic12Grid').innerHTML = list.map((item, idx) => `
+        <div class="rounded-2xl border border-hairline surface-secondary card-hover overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-36 overflow-hidden bg-neutral-900">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md font-mono text-[10px] text-[#E8CBB1]">${item.id}</span>
+            </div>
+            <div class="p-4 space-y-1">
+              <h4 class="font-medium text-sm leading-snug">${item.title}</h4>
+              <p class="text-xs text-muted font-light">${item.unit}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 border-t border-hairline flex items-center justify-between gap-2">
+            <div class="font-mono text-sm font-medium">${formatKzt(item.priceNum)}</div>
+            <button
+              type="button"
+              onclick="addFirsticItemById('${item.id}')"
+              class="px-3.5 py-1.5 rounded-full btn-primary text-xs font-medium"
+            >
+              В корзину
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    filterFirsticGroup('all');
+
+    function addFirsticItemById(id) {
+      const item = firstic12Items.find(i => i.id === id);
+      if (!item) return;
+      addItemToCart({
+        id: item.id,
+        title: item.title,
+        details: item.unit,
+        salon: 'Цветочная студия Лилия',
+        price: item.priceNum,
+        img: item.img
+      }, true);
+    }
+
+    const salonsData = [
+      {
+        name: 'Rose Atelier',
+        type: 'Цветочный дом · Авторская флористика',
+        rating: '4.9',
+        distance: '1,2 км',
+        address: 'пр. Аль-Фараби, 36',
+        hours: 'Открыт · до 22:00',
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=700&q=80',
+        tags: ['FIRSTIC 12/12', 'Доставка 60 мин']
+      },
+      {
+        name: 'Цветочная студия Лилия',
+        type: 'Студия флористики и декора',
+        rating: '4.8',
+        distance: '2,4 км',
+        address: 'ул. Достык, 89',
+        hours: 'Открыт · до 21:00',
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=700&q=80',
+        tags: ['FIRSTIC', 'FLOWER STUDIO']
+      },
+      {
+        name: 'Bloom House',
+        type: 'Современная цветочная мастерская',
+        rating: '4.9',
+        distance: '3,1 км',
+        address: 'ул. Сатпаева, 54',
+        hours: 'Открыт · до 23:00',
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=700&q=80',
+        tags: ['FIRSTIC', 'Премиум упаковка']
+      },
+      {
+        name: 'Флористика №1',
+        type: 'Городской цветочный салон',
+        rating: '4.7',
+        distance: '3,7 км',
+        address: 'ул. Толе би, 112',
+        hours: 'Закрыт до 09:00',
+        isOpen: false,
+        img: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=700&q=80',
+        tags: ['Классика', 'Самовывоз']
+      }
+    ];
+
+    function filterSalons(filter) {
+      document.getElementById('salonFilter-all').className = filter === 'all'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-medium pill-active'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main';
+      document.getElementById('salonFilter-open').className = filter === 'open'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-medium pill-active'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-medium border border-hairline text-muted hover:text-main';
+
+      const list = filter === 'open' ? salonsData.filter(s => s.isOpen) : salonsData;
+      document.getElementById('salonsGrid').innerHTML = list.map(s => `
+        <div class="rounded-2xl border border-hairline surface-secondary card-hover overflow-hidden flex flex-col sm:flex-row">
+          <img src="${s.img}" alt="${s.name}" loading="lazy" class="w-full sm:w-44 h-44 sm:h-auto object-cover bg-neutral-900 shrink-0" />
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-base font-medium">${s.name}</h4>
+                  <div class="text-xs text-muted">${s.type}</div>
+                </div>
+                <span class="font-mono text-xs px-2 py-0.5 rounded-full border border-hairline surface-card shrink-0">★ ${s.rating}</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs text-muted pt-1">
+                <span class="${s.isOpen ? 'text-[#2D5A47] dark:text-[#4A7C66]' : ''}">● ${s.hours}</span>
+                <span>· ${s.distance}</span>
+                <span>· ${s.address}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-hairline gap-2">
+              <div class="flex flex-wrap gap-1">
+                ${s.tags.map(t => `<span class="font-mono text-[10px] px-2 py-0.5 rounded border border-hairline surface-card">${t}</span>`).join('')}
+              </div>
+              <button type="button" onclick="switchAppSection('studio')" class="px-3.5 py-1.5 rounded-full btn-primary text-xs font-medium shrink-0">
+                Собрать →
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    filterSalons('all');
+
+    /* FLOWER STUDIO BUILDER */
+    const studioState = {
+      qty: 25,
+      basePrice: 15000,
+      palette: 'Пудровая розовая',
+      img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80',
+      wrap: 'Премиум шампань',
+      wrapPrice: 0,
+      ribbon: 'Шампань / Золото'
+    };
+
+    function setStudioQty(qty, price) {
+      studioState.qty = qty;
+      studioState.basePrice = price;
+      document.getElementById('studioStockBanner').classList.add('hidden');
+      document.querySelectorAll('.studio-qty-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', Number(btn.dataset.qty) === qty);
+        btn.classList.toggle('border-hairline', Number(btn.dataset.qty) !== qty);
+      });
+      updateStudioState();
+    }
+
+    function setStudioPalette(name, imgUrl) {
+      studioState.palette = name;
+      studioState.img = imgUrl;
+      document.getElementById('studioBouquetImg').src = imgUrl;
+      document.getElementById('studioOverlayTitle').textContent = `Букет · ${name}`;
+      document.querySelectorAll('.studio-palette-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.pal === name);
+        btn.classList.toggle('border-hairline', btn.dataset.pal !== name);
+      });
+      updateStudioState();
+    }
+
+    function setStudioWrap(wrap, price) {
+      studioState.wrap = wrap;
+      studioState.wrapPrice = price;
+      document.querySelectorAll('.studio-wrap-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.wrap === wrap);
+        btn.classList.toggle('border-hairline', btn.dataset.wrap !== wrap);
+      });
+      updateStudioState();
+    }
+
+    function setStudioRibbon(ribbon) {
+      studioState.ribbon = ribbon;
+      document.querySelectorAll('.studio-rib-btn').forEach(btn => {
+        btn.classList.toggle('pill-active', btn.dataset.rib === ribbon);
+        btn.classList.toggle('border-hairline', btn.dataset.rib !== ribbon);
+      });
+      updateStudioState();
+    }
+
+    function simulateOutOfStock() {
+      setStudioQty(35, 21000);
+      document.getElementById('studioStockBanner').classList.remove('hidden');
+      showToast('Сработал контроль остатков: предложена доступная замена');
+    }
+
+    function calculateStudioTotal() {
+      let total = studioState.basePrice + studioState.wrapPrice;
+      const addons = [];
+      const hasCard = document.getElementById('addonCard').checked;
+      document.getElementById('cardMessageWrapper').style.display = hasCard ? 'block' : 'none';
+
+      if (hasCard) { total += 1000; addons.push('Открытка'); }
+      if (document.getElementById('addonToy').checked) { total += 5000; addons.push('Игрушка'); }
+      if (document.getElementById('addonSweets').checked) { total += 4000; addons.push('Конфеты'); }
+      if (document.getElementById('addonVase').checked) { total += 6000; addons.push('Ваза'); }
+      return { total, addons };
+    }
+
+    function updateStudioState() {
+      const { total, addons } = calculateStudioTotal();
+      document.getElementById('studioBaseInfo').textContent = `${studioState.qty} роз`;
+      document.getElementById('summaryComposition').textContent = `${studioState.qty} роз · ${studioState.palette}`;
+      document.getElementById('summaryWrap').textContent = `${studioState.wrap} · ${studioState.ribbon}`;
+      document.getElementById('summaryAddons').textContent = addons.length ? addons.join(', ') : 'Без дополнений';
+      document.getElementById('studioTotalPrice').textContent = formatKzt(total);
+    }
+    updateStudioState();
+
+    function addStudioBouquetToCart() {
+      const { total, addons } = calculateStudioTotal();
+      addItemToCart({
+        id: 'STUDIO-' + Date.now(),
+        title: `Авторский букет (${studioState.qty} роз)`,
+        details: `${studioState.palette} · ${studioState.wrap}${addons.length ? ' · ' + addons.join(', ') : ''}`,
+        salon: 'Цветочная студия Лилия',
+        price: total,
+        img: studioState.img
+      }, true);
+    }
+
+    /* =========================================================
+       8. AI ASSISTANT CHAT SIMULATOR
+    ========================================================== */
+    function appendChatMessage(sender, htmlText, isUser = false) {
+      const log = document.getElementById('aiChatLog');
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'p-3.5 rounded-2xl btn-primary ml-auto max-w-[85%] space-y-1'
+        : 'p-4 rounded-2xl surface-secondary border border-hairline max-w-[92%] space-y-1.5';
+
+      div.innerHTML = `
+        <div class="font-mono text-[10px] opacity-70">${DiRoseSecurity.escapeHTML(sender)}</div>
+        <div class="font-light leading-relaxed text-xs sm:text-sm">${htmlText}</div>
+      `;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function sendAiPreset(rawText) {
+      if (!DiRoseSecurity.allowAction('ai_chat', 600)) return;
+      const cleanText = DiRoseSecurity.sanitizeInput(rawText, 240);
+      if (!cleanText) return;
+
+      appendChatMessage('Вы', DiRoseSecurity.escapeHTML(cleanText), true);
+      const q = cleanText.toLowerCase();
+
+      setTimeout(() => {
+        if (q.includes('51') || q.includes('астан')) {
+          appendChatMessage('DiROSE AI · Проверенный каталог', `
+            Найдено предложение по актуальным остаткам:<br>
+            • <strong>51 роза стандарт (50 см)</strong> — <strong>19 500 ₸</strong>, доставка сегодня.<br>
+            <button type="button" onclick="addFirsticItemById('FST-08')" class="mt-2 px-3 py-1 rounded-full btn-primary text-xs font-medium">Добавить в корзину и оплатить →</button>
+          `, false);
+        } else {
+          appendChatMessage('DiROSE AI · Проверенный каталог', `
+            По вашему запросу рекомендую:<br>
+            • <strong>Нежный акцент (11 пионовидных роз)</strong> — <strong>20 000 ₸</strong>.<br>
+            <button type="button" onclick="addFirsticItemById('FST-05')" class="mt-2 px-3 py-1 rounded-full btn-primary text-xs font-medium">Добавить в корзину и оплатить →</button>
+          `, false);
+        }
+      }, 260);
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiChatInput');
+      const val = input.value;
+      input.value = '';
+      sendAiPreset(val);
+    }
+
+    /* =========================================================
+       9. TARIFFS & PARTNER MODAL
+    ========================================================== */
+    function toggleTariffMode(mode) {
+      const btnEarly = document.getElementById('tariffBtn-early');
+      const btnBase = document.getElementById('tariffBtn-base');
+
+      if (mode === 'early') {
+        btnEarly.classList.add('pill-active');
+        btnEarly.classList.remove('text-muted');
+        btnBase.classList.remove('pill-active');
+        btnBase.classList.add('text-muted');
+
+        document.getElementById('price-pro').textContent = '$0';
+        document.getElementById('oldprice-pro').classList.remove('hidden');
+        document.getElementById('badge-pro').textContent = 'Бесплатно навсегда';
+
+        document.getElementById('price-promax').textContent = '$99.50';
+        document.getElementById('oldprice-promax').classList.remove('hidden');
+        document.getElementById('badge-promax').textContent = 'Скидка 50%';
+
+        document.getElementById('price-ultra').textContent = '$499.75';
+        document.getElementById('oldprice-ultra').classList.remove('hidden');
+        document.getElementById('badge-ultra').textContent = 'Скидка 75%';
+      } else {
+        btnBase.classList.add('pill-active');
+        btnBase.classList.remove('text-muted');
+        btnEarly.classList.remove('pill-active');
+        btnEarly.classList.add('text-muted');
+
+        document.getElementById('price-pro').textContent = '$49';
+        document.getElementById('oldprice-pro').classList.add('hidden');
+        document.getElementById('badge-pro').textContent = 'Базовый';
+
+        document.getElementById('price-promax').textContent = '$199';
+        document.getElementById('oldprice-promax').classList.add('hidden');
+        document.getElementById('badge-promax').textContent = 'Рост';
+
+        document.getElementById('price-ultra').textContent = '$1 999';
+        document.getElementById('oldprice-ultra').classList.add('hidden');
+        document.getElementById('badge-ultra').textContent = 'Сети';
+      }
+    }
+
+    function openPartnerModal(tagText) {
+      document.getElementById('modalTag').textContent = tagText || 'Заявка на подключение';
+      document.getElementById('modalFormContainer').classList.remove('hidden');
+      document.getElementById('modalSuccessContainer').classList.add('hidden');
+      const modal = document.getElementById('partnerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePartnerModal() {
+      const modal = document.getElementById('partnerModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitPartnerForm(e) {
+      e.preventDefault();
+      document.getElementById('modalFormContainer').classList.add('hidden');
+      document.getElementById('modalSuccessContainer').classList.remove('hidden');
+    }
+
+    function openSecurityModal() {
+      const modal = document.getElementById('securityModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3600);
+    }
+
+    /* =========================================================
+       10. POSITIVE REVIEWS MODULE (Filter, Helpful Counter, Add Review)
+    ========================================================== */
+    const defaultReviewsData = [
+      {
+        id: 'rev-1',
+        category: 'buyer',
+        author: 'Амина Серикова',
+        role: 'Алматы · Покупатель',
+        stars: 5,
+        tag: 'FIRSTIC · Нежный акцент',
+        date: '2 дня назад',
+        text: 'Написала в AI Assistant, что нужен нежный букет маме до 20 000 ₸, за 10 секунд подобрал идеальный вариант из ближайшего салона. Букет приехал точь-в-точь как на фото, оплатила через Kaspi Pay в два касания!',
+        likes: 28,
+        liked: false
+      },
+      {
+        id: 'rev-2',
+        category: 'partner',
+        author: 'Лейла Касымова',
+        role: 'Основательница «Цветочная студия Лилия»',
+        stars: 5,
+        tag: 'Партнёр · Тариф Pro',
+        date: '4 дня назад',
+        text: 'Подключились по программе первых 1 000 партнёров. За первый месяц получили 64 новых заказа без затрат на таргет. Система сама проверяет наши остатки перед оплатой клиента — никаких отмен из-за нехватки цветов.',
+        likes: 41,
+        liked: false
+      },
+      {
+        id: 'rev-3',
+        category: 'studio',
+        author: 'Тимур Нурланов',
+        role: 'Астана · Покупатель',
+        stars: 5,
+        tag: 'FLOWER STUDIO · 35 роз + эвкалипт',
+        date: '5 дней назад',
+        text: 'Собирал индивидуальный букет в FLOWER STUDIO с крафтовой упаковкой и открыткой. Очень удобно, что цена сразу пересчитывается и видно только те цветы, которые реально есть в наличии прямо сейчас. Курьер приехал на 15 минут раньше.',
+        likes: 19,
+        liked: false
+      },
+      {
+        id: 'rev-4',
+        category: 'partner',
+        author: 'Мадина Омарова',
+        role: 'Арт-директор «Rose Atelier»',
+        stars: 5,
+        tag: 'Партнёр · Тариф Pro Max',
+        date: '1 неделю назад',
+        text: 'Алгоритм ROSE MATCH распределяет заказы честно: учитывает нашу загрузку и зону доставки. Флористы видят чёткий состав композиции, а покупатели возвращаются через кнопку повторного заказа.',
+        likes: 34,
+        liked: false
+      },
+      {
+        id: 'rev-5',
+        category: 'buyer',
+        author: 'Ерлан Жумабаев',
+        role: 'Алматы · Постоянный клиент',
+        stars: 5,
+        tag: 'Повтор заказа из истории · Apple Pay',
+        date: '1 неделю назад',
+        text: 'Функция повтора прошлого заказа в один клик — спасение перед важными датами. Адрес офиса супруги уже сохранён в профиле, оплатил через Apple Pay за 5 секунд, розы свежайшие и стояли почти две недели.',
+        likes: 23,
+        liked: false
+      },
+      {
+        id: 'rev-6',
+        category: 'studio',
+        author: 'София Белова',
+        role: 'Алматы · Покупатель',
+        stars: 5,
+        tag: 'FLOWER STUDIO · Кремовый шампань',
+        date: '2 недели назад',
+        text: 'Очень эстетичный и понятный сервис без лишнего визуального шума. Выбрала оттенки шампань и шалфейную ленту, текст открытки распечатали на плотной дизайнерской карточке. Подруга была в восторге!',
+        likes: 17,
+        liked: false
+      }
+    ];
+
+    let reviewsList = DiRoseSecurity.readStorage('dirose_reviews', defaultReviewsData);
+    let activeReviewFilter = 'all';
+
+    function filterReviews(cat) {
+      activeReviewFilter = cat;
+      ['all', 'buyer', 'studio', 'partner'].forEach(c => {
+        const btn = document.getElementById('revTab-' + c);
+        if (!btn) return;
+        btn.className = c === cat
+          ? 'px-4 py-2 rounded-full text-xs font-medium pill-active whitespace-nowrap transition-all'
+          : 'px-4 py-2 rounded-full text-xs font-medium border border-hairline surface-card text-muted hover:text-main whitespace-nowrap transition-all';
+      });
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      if (!grid) return;
+
+      const filtered = activeReviewFilter === 'all'
+        ? reviewsList
+        : reviewsList.filter(r => r.category === activeReviewFilter);
+
+      const categoryNames = {
+        buyer: 'Покупатель',
+        studio: 'FLOWER STUDIO',
+        partner: 'Салон-партнёр'
+      };
+
+      grid.innerHTML = filtered.map(rev => {
+        const starsStr = '★'.repeat(rev.stars) + '☆'.repeat(5 - rev.stars);
+        return `
+          <article class="rounded-3xl border border-hairline surface-card card-hover p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs text-[#2D5A47] dark:text-[#E8CBB1] tracking-wider">${starsStr}</span>
+                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full border border-hairline surface-secondary text-muted">
+                  ${DiRoseSecurity.escapeHTML(categoryNames[rev.category] || 'Отзыв')}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm font-light leading-relaxed text-main">
+                «${DiRoseSecurity.escapeHTML(rev.text)}»
+              </p>
+
+              ${rev.tag ? `
+                <div class="inline-block font-mono text-[10px] px-2.5 py-1 rounded-lg surface-secondary border border-hairline text-muted">
+                  ${DiRoseSecurity.escapeHTML(rev.tag)}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="pt-3.5 border-t border-hairline flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-medium truncate">${DiRoseSecurity.escapeHTML(rev.author)}</div>
+                <div class="text-[11px] text-muted truncate">${DiRoseSecurity.escapeHTML(rev.role)} · ${DiRoseSecurity.escapeHTML(rev.date)}</div>
+              </div>
+              <button
+                type="button"
+                onclick="toggleReviewLike('${DiRoseSecurity.escapeHTML(rev.id)}')"
+                class="px-3 py-1.5 rounded-full border text-xs font-mono shrink-0 transition-all ${rev.liked ? 'pill-active' : 'border-hairline surface-secondary text-muted hover:text-main'}"
+                title="Отметить отзыв как полезный"
+              >
+                ♡ ${rev.likes}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleReviewLike(id) {
+      const target = reviewsList.find(r => r.id === id);
+      if (!target) return;
+      target.liked = !target.liked;
+      target.likes += target.liked ? 1 : -1;
+      DiRoseSecurity.writeStorage('dirose_reviews', reviewsList);
+      renderReviews();
+    }
+
+    function openReviewModal() {
+      const modal = document.getElementById('reviewModal');
+      if (currentUser && currentUser.name) {
+        document.getElementById('revAuthorInput').value = currentUser.name;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReviewModal() {
+      const modal = document.getElementById('reviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitNewReview(e) {
+      e.preventDefault();
+      if (!DiRoseSecurity.allowAction('add_review', 1200)) {
+        showToast('Подождите секунду перед повторной отправкой');
+        return;
+      }
+
+      const author = DiRoseSecurity.sanitizeInput(document.getElementById('revAuthorInput').value, 60);
+      const role = DiRoseSecurity.sanitizeInput(document.getElementById('revRoleInput').value, 60);
+      const category = document.getElementById('revCategorySelect').value;
+      const stars = Math.min(5, Math.max(4, parseInt(document.getElementById('revStarsSelect').value, 10) || 5));
+      const tag = DiRoseSecurity.sanitizeInput(document.getElementById('revTagInput').value, 70);
+      const text = DiRoseSecurity.sanitizeInput(document.getElementById('revTextInput').value, 360);
+
+      if (!author || !role || !text) return;
+
+      reviewsList.unshift({
+        id: 'rev-' + Date.now(),
+        category: ['buyer', 'studio', 'partner'].includes(category) ? category : 'buyer',
+        author,
+        role,
+        stars,
+        tag: tag || 'Подтверждённый заказ di | ROSE',
+        date: 'Только что',
+        text,
+        likes: 1,
+        liked: true
+      });
+
+      DiRoseSecurity.writeStorage('dirose_reviews', reviewsList);
+      document.getElementById('revTagInput').value = '';
+      document.getElementById('revTextInput').value = '';
+      closeReviewModal();
+      filterReviews('all');
+      showToast('Спасибо! Ваш отзыв опубликован в ленте DiROSE AI');
+    }
+  </script>
+</body>
+</html>
